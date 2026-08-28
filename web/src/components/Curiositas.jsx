@@ -2,6 +2,41 @@ import { useEffect, useMemo, useState } from "react";
 import GpkCollection from "./GpkCollection";
 import { supabase } from "../services/supabaseClient";
 
+async function fetchAllArtifactGalleryRows() {
+  const pageSize = 1000;
+  let allRows = [];
+  let from = 0;
+
+  while (true) {
+    const { data, error } = await supabase
+      .from("artifact_galleries")
+      .select("gallery_id")
+      .order("id")
+      .range(from, from + pageSize - 1);
+
+    if (error) {
+      return {
+        data: null,
+        error,
+      };
+    }
+
+    const rows = data || [];
+    allRows = [...allRows, ...rows];
+
+    if (rows.length < pageSize) {
+      break;
+    }
+
+    from += pageSize;
+  }
+
+  return {
+    data: allRows,
+    error: null,
+  };
+}
+
 export default function Curiositas() {
   const [museums, setMuseums] = useState([]);
   const [galleries, setGalleries] = useState([]);
@@ -41,16 +76,24 @@ export default function Curiositas() {
             .order("display_order")
             .order("name"),
 
-          supabase
-            .from("artifact_galleries")
-            .select("gallery_id"),
+          fetchAllArtifactGalleryRows(),
         ]);
 
-        if (museumsResult.error) throw museumsResult.error;
-        if (galleriesResult.error) throw galleriesResult.error;
-        if (exhibitsResult.error) throw exhibitsResult.error;
-        if (galleryArtifactsResult.error)
+        if (museumsResult.error) {
+          throw museumsResult.error;
+        }
+
+        if (galleriesResult.error) {
+          throw galleriesResult.error;
+        }
+
+        if (exhibitsResult.error) {
+          throw exhibitsResult.error;
+        }
+
+        if (galleryArtifactsResult.error) {
           throw galleryArtifactsResult.error;
+        }
 
         const museumData = museumsResult.data || [];
         const galleryData = galleriesResult.data || [];
@@ -93,8 +136,15 @@ export default function Curiositas() {
           setSelectedMuseum(familyMuseum);
         }
       } catch (err) {
-        console.error("Curiositas Universe load failed:", err);
-        setError(err.message || "Unable to load the Curiositas Universe.");
+        console.error(
+          "Curiositas Universe load failed:",
+          err
+        );
+
+        setError(
+          err.message ||
+            "Unable to load the Curiositas Universe."
+        );
       } finally {
         setLoading(false);
       }
@@ -107,7 +157,8 @@ export default function Curiositas() {
     if (!selectedMuseum) return [];
 
     return galleries.filter(
-      (gallery) => gallery.museum_id === selectedMuseum.id
+      (gallery) =>
+        gallery.museum_id === selectedMuseum.id
     );
   }, [galleries, selectedMuseum]);
 
@@ -115,7 +166,8 @@ export default function Curiositas() {
     if (!selectedMuseum) return [];
 
     return exhibits.filter(
-      (exhibit) => exhibit.museum_id === selectedMuseum.id
+      (exhibit) =>
+        exhibit.museum_id === selectedMuseum.id
     );
   }, [exhibits, selectedMuseum]);
 
@@ -494,7 +546,7 @@ export default function Curiositas() {
 
 /* ===============================================================
    COMPONENTS
-================================================================ */
+=============================================================== */
 
 function SectionIntro({
   eyebrow,
@@ -664,7 +716,7 @@ function ErrorScreen({ error }) {
 
 /* ===============================================================
    STYLES
-================================================================ */
+=============================================================== */
 
 const pageStyle = {
   minHeight: "100vh",

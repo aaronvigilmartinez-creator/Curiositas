@@ -1,0 +1,10 @@
+{
+  "observation_id": "OBS-TEST-001",
+  "source_id": "topps_gpk_official",
+  "observed_at": "2026-08-28T14:21:42.865663+00:00",
+  "source_url": "https://www.topps.com/pages/garbage-pail-kids",
+  "title": "Watchtower Test Observation",
+  "content": "Synthetic observation created to verify the Curiositas Watchtower observation pipeline.",
+  "observation_type": "other",
+  "validation_state": "unreviewed"
+}

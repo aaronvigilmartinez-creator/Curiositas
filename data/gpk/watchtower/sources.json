@@ -1,0 +1,23 @@
+{
+  "watchtower": "Curiositas GPK Watchtower",
+  "version": "0.1",
+  "domain": "garbage_pail_kids",
+  "principle": "Observe first. Validate before import.",
+  "sources": [
+    {
+      "source_id": "topps_gpk_official",
+      "name": "Topps Garbage Pail Kids",
+      "authority": "official",
+      "source_type": "official_brand",
+      "status": "active",
+      "source_url": "https://www.topps.com/pages/garbage-pail-kids",
+      "observation_targets": [
+        "new_releases",
+        "product_announcements",
+        "checklists",
+        "card_information",
+        "artist_information"
+      ]
+    }
+  ]
+}

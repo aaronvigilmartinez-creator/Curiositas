@@ -1,0 +1,3857 @@
+[
+  {
+    "workbook": "GPK_Original_Series_Through_Flashback3_Checklist.xlsx",
+    "sheets": [
+      {
+        "sheet_name": "Summary",
+        "row_count": 40,
+        "preview": [
+          [
+            "Garbage Pail Kids — Original Series (OS1–OS15) Checklist Tracker"
+          ],
+          [
+            "Master checklist spreadsheet — Original Series only. All New, Chrome, Flashback, international & mini sets to follow."
+          ],
+          [
+            "Series",
+            "Release Date",
+            "Base Set Size",
+            "Sticker Numbers",
+            "Status"
+          ],
+          [
+            "OS1",
+            "June 1985",
+            82.0,
+            "1a-41a and 1b-41b",
+            "Complete"
+          ],
+          [
+            "OS2",
+            "October 1985",
+            84.0,
+            "42a-83a and 42b-83b",
+            "Complete"
+          ],
+          [
+            "OS3",
+            "January 1986",
+            82.0,
+            "84a-124a and 84b-124b",
+            "Complete"
+          ],
+          [
+            "OS4",
+            "May 1986",
+            84.0,
+            "125a-166a and 125b-166b",
+            "Complete"
+          ],
+          [
+            "OS5",
+            "August 1986",
+            80.0,
+            "167a-206a and 167b-206b",
+            "Complete"
+          ],
+          [
+            "OS6",
+            "November 1986",
+            88.0,
+            "207a-250a and 207b-250b",
+            "Complete"
+          ],
+          [
+            "OS7",
+            "February 1987",
+            84.0,
+            "251a-292a and 251b-292b",
+            "Complete"
+          ],
+          [
+            "OS8",
+            "April 1987",
+            84.0,
+            "293a-334a and 293b-334b",
+            "Mostly complete (5 B-names unconfirmed)"
+          ],
+          [
+            "OS9",
+            "June 1987",
+            88.0,
+            "335a-378a and 335b-378b",
+            "Complete"
+          ],
+          [
+            "OS10",
+            "September 1987",
+            78.0,
+            "379a-417a and 379b-417b",
+            "Complete"
+          ],
+          [
+            "OS11",
+            "December 1987",
+            84.0,
+            "418a-459a and 418b-459b",
+            "Complete"
+          ],
+          [
+            "OS12",
+            "March 1988",
+            82.0,
+            "460a-500a and 460b-500b",
+            "Complete"
+          ],
+          [
+            "OS13",
+            "June 1988",
+            80.0,
+            "501a-540a and 501b-540b",
+            "Complete"
+          ],
+          [
+            "OS14",
+            "September 1988",
+            80.0,
+            "541a-580a and 541b-580b",
+            "Complete"
+          ],
+          [
+            "OS15",
+            "December 1988",
+            80.0,
+            "581a-620a and 581b-620b",
+            "Complete"
+          ],
+          [
+            "All 15 Original Series (1985–1988) are now included. Tip: each OS# tab lists every base-set card pair (A-name / B-name). 'Master' variation sets (error backs, puzzle backs, print-run variants) can be added later if useful."
+          ],
+          [
+            "All New Series (ANS1-7)"
+          ]
+        ]
+      },
+      {
+        "sheet_name": "ANS1",
+        "row_count": 43,
+        "preview": [
+          [
+            "All New Series 1 — Base Set Checklist"
+          ],
+          [
+            "Release: August 2003  |  Sticker numbers: 1a-40a and 1b-40b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "1a",
+            "Bone Head ED",
+            "1b",
+            "Neanderthal NATHAN",
+            null
+          ],
+          [
+            null,
+            "2a",
+            "On Fire MARIAH",
+            "2b",
+            "ABBY Birthday",
+            null
+          ],
+          [
+            null,
+            "3a",
+            "Bustin' JUSTIN",
+            "3b",
+            "WESLEY Wormhole",
+            null
+          ],
+          [
+            null,
+            "4a",
+            "Cootie CODY",
+            "4b",
+            "Buggin' BRANDON",
+            null
+          ],
+          [
+            null,
+            "5a",
+            "Crazy CASEY",
+            "5b",
+            "Ridiculous NICHOLAS",
+            null
+          ],
+          [
+            null,
+            "6a",
+            "SETH Pool",
+            "6b",
+            "Canned KAYLA",
+            null
+          ],
+          [
+            null,
+            "7a",
+            "Forged GEORGE",
+            "7b",
+            "SHANE Pain",
+            null
+          ],
+          [
+            null,
+            "8a",
+            "Derailed DEREK",
+            "8b",
+            "Train Wreck TREVOR",
+            null
+          ],
+          [
+            null,
+            "9a",
+            "Cheesy CHARLIE",
+            "9b",
+            "Pizza Face CHASE",
+            null
+          ],
+          [
+            null,
+            "10a",
+            "Shovelin' SHANNON",
+            "10b",
+            "Stuffin' STEPHANIE",
+            null
+          ],
+          [
+            null,
+            "11a",
+            "Jarred JARED",
+            "11b",
+            "CARLY Cue",
+            null
+          ],
+          [
+            null,
+            "12a",
+            "KYLE Tile",
+            "12b",
+            "Bathroom TYLER",
+            null
+          ],
+          [
+            null,
+            "13a",
+            "Leggy LAUREN",
+            "13b",
+            "VICTORIA's Secret",
+            null
+          ],
+          [
+            null,
+            "14a",
+            "Little Barfin' ANNA",
+            "14b",
+            "BRITTNEY Spews",
+            null
+          ],
+          [
+            null,
+            "15a",
+            "BILL Board",
+            "15b",
+            "Blinkin' BLAKE",
+            null
+          ],
+          [
+            null,
+            "16a",
+            "Photo MATT",
+            "16b",
+            "VIC Pic",
+            null
+          ],
+          [
+            null,
+            "17a",
+            "Monstrous MONICA",
+            "17b",
+            "Colossal COLE",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "ANS2",
+        "row_count": 43,
+        "preview": [
+          [
+            "All New Series 2 — Base Set Checklist"
+          ],
+          [
+            "Release: 2004  |  Sticker numbers: 1a-40a and 1b-40b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "1a",
+            "Peg Leg GREG",
+            "1b",
+            "JUSTIN Timber Leg",
+            null
+          ],
+          [
+            null,
+            "2a",
+            "Aerial ARIEL",
+            "2b",
+            "Bubbly BRIANNA",
+            null
+          ],
+          [
+            null,
+            "3a",
+            "Eaten ETHAN",
+            "3b",
+            "JOSE Souffle",
+            null
+          ],
+          [
+            null,
+            "4a",
+            "Umbilical COREY",
+            "4b",
+            "Unraveled RAFAEL",
+            null
+          ],
+          [
+            null,
+            "5a",
+            "Lost In AUSTIN",
+            "5b",
+            "Fat CHANCE",
+            null
+          ],
+          [
+            null,
+            "6a",
+            "Leakin' LEE",
+            "6b",
+            "Joustin' JOSH",
+            null
+          ],
+          [
+            null,
+            "7a",
+            "Game Over GARY",
+            "7b",
+            "Germy JEREMY",
+            null
+          ],
+          [
+            null,
+            "8a",
+            "SK8 NATE",
+            "8b",
+            "Flyin' RYAN",
+            null
+          ],
+          [
+            null,
+            "9a",
+            "Waxed ZACK",
+            "9b",
+            "MAX Wax",
+            null
+          ],
+          [
+            null,
+            "10a",
+            "Hooked BROOKE",
+            "10b",
+            "KATE Bait",
+            null
+          ],
+          [
+            null,
+            "11a",
+            "Bobble BOB",
+            "11b",
+            "WILL Wobble",
+            null
+          ],
+          [
+            null,
+            "12a",
+            "Bungee BENJI",
+            "12b",
+            "Xtreme XAVIER",
+            null
+          ],
+          [
+            null,
+            "13a",
+            "Scuzzy OZZY",
+            "13b",
+            "Rockin' RICK",
+            null
+          ],
+          [
+            null,
+            "14a",
+            "Scarin' AARON",
+            "14b",
+            "Corny CODY",
+            null
+          ],
+          [
+            null,
+            "15a",
+            "Skid MARK",
+            "15b",
+            "Trackin' TRAVIS",
+            null
+          ],
+          [
+            null,
+            "16a",
+            "Dandruff DAN",
+            "16b",
+            "JAKE Flake",
+            null
+          ],
+          [
+            null,
+            "17a",
+            "Dish GRACE",
+            "17b",
+            "Amped AMANDA",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "ANS3",
+        "row_count": 43,
+        "preview": [
+          [
+            "All New Series 3 — Base Set Checklist"
+          ],
+          [
+            "Release: August 2004  |  Sticker numbers: 1a-40a and 1b-40b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "1a",
+            "CHRISTINA Ugliera",
+            "1b",
+            "DIANA Diva",
+            null
+          ],
+          [
+            null,
+            "2a",
+            "Jet Ski JESSE",
+            "2b",
+            "Flayed JAY",
+            null
+          ],
+          [
+            null,
+            "3a",
+            "Saucey SARA",
+            "3b",
+            "MARY Nara",
+            null
+          ],
+          [
+            null,
+            "4a",
+            "Sweaty BETTY",
+            "4b",
+            "Clammy SAMMY",
+            null
+          ],
+          [
+            null,
+            "5a",
+            "Swampy SHAQ",
+            "5b",
+            "OMAR Ogre",
+            null
+          ],
+          [
+            null,
+            "6a",
+            "TOM Tongue",
+            "6b",
+            "Coated CODY",
+            null
+          ],
+          [
+            null,
+            "7a",
+            "Donald Dump",
+            "7b",
+            "Trumped TREVOR",
+            null
+          ],
+          [
+            null,
+            "8a",
+            "Urine NATE",
+            "8b",
+            "Backwoods BRANDON",
+            null
+          ],
+          [
+            null,
+            "9a",
+            "Bro KEN",
+            "9b",
+            "Jumbled JIM",
+            null
+          ],
+          [
+            null,
+            "10a",
+            "Astro NAT",
+            "10b",
+            "Yuck ROGER",
+            null
+          ],
+          [
+            null,
+            "11a",
+            "Picky RICKY",
+            "11b",
+            "Stringy STEVE",
+            null
+          ],
+          [
+            null,
+            "12a",
+            "Sprinklin' SPENCE",
+            "12b",
+            "Hosed JOSE",
+            null
+          ],
+          [
+            null,
+            "13a",
+            "Jake Quake",
+            "13b",
+            "SERGIO Regurgio",
+            null
+          ],
+          [
+            null,
+            "14a",
+            "BOB Gnarly",
+            "14b",
+            "Dread ED",
+            null
+          ],
+          [
+            null,
+            "15a",
+            "Dartin' DALTON",
+            "15b",
+            "MIKE Spike",
+            null
+          ],
+          [
+            null,
+            "16a",
+            "Cheesy CHELSEA",
+            "16b",
+            "Flossin' JORDAN",
+            null
+          ],
+          [
+            null,
+            "17a",
+            "Broken CRYSTAL",
+            "17b",
+            "SUMMER Break",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "ANS4",
+        "row_count": 43,
+        "preview": [
+          [
+            "All New Series 4 — Base Set Checklist"
+          ],
+          [
+            "Release: 2004  |  Sticker numbers: 1a-40a and 1b-40b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "1a",
+            "Green Cheese Chase",
+            "1b",
+            "Phil Moon",
+            null
+          ],
+          [
+            null,
+            "2a",
+            "Paris Embarrassed",
+            "2b",
+            "Maris Wiltin'",
+            null
+          ],
+          [
+            null,
+            "3a",
+            "Worked-Up Warren",
+            "3b",
+            "Chin-Up Chandler",
+            null
+          ],
+          [
+            null,
+            "4a",
+            "Jimmy Dean",
+            "4b",
+            "Sausage Sam",
+            null
+          ],
+          [
+            null,
+            "5a",
+            "Allie Oops",
+            "5b",
+            "Swingin' Sierra",
+            null
+          ],
+          [
+            null,
+            "6a",
+            "Paul Vault",
+            "6b",
+            "Impaled Dale",
+            null
+          ],
+          [
+            null,
+            "7a",
+            "Nin Jack",
+            "7b",
+            "Marshall Artless",
+            null
+          ],
+          [
+            null,
+            "8a",
+            "Anna Cornea",
+            "8b",
+            "Monica Ails",
+            null
+          ],
+          [
+            null,
+            "9a",
+            "Clay Achin'",
+            "9b",
+            "Idol Ivan",
+            null
+          ],
+          [
+            null,
+            "10a",
+            "Colin Bowel",
+            "10b",
+            "Scoutin' Scott",
+            null
+          ],
+          [
+            null,
+            "11a",
+            "Grunge Bob",
+            "11b",
+            "Spongey Spencer",
+            null
+          ],
+          [
+            null,
+            "12a",
+            "Brainwashed Brett",
+            "12b",
+            "Ed N. Shoulders",
+            null
+          ],
+          [
+            null,
+            "13a",
+            "Fallen Angel",
+            "13b",
+            "Airsick Ariel",
+            null
+          ],
+          [
+            null,
+            "14a",
+            "Headless Leslie",
+            "14b",
+            "Madison Halved",
+            null
+          ],
+          [
+            null,
+            "15a",
+            "Jumpin' Jen",
+            "15b",
+            "Megan Trouble",
+            null
+          ],
+          [
+            null,
+            "16a",
+            "Cole Slawed",
+            "16b",
+            "Sal Salad",
+            null
+          ],
+          [
+            null,
+            "17a",
+            "Walter Cooler",
+            "17b",
+            "Wizzin' Will",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "ANS5",
+        "row_count": 43,
+        "preview": [
+          [
+            "All New Series 5 — Base Set Checklist"
+          ],
+          [
+            "Release: 2006  |  Sticker numbers: 1a-40a and 1b-40b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "1a",
+            "Meteor MARK",
+            "1b",
+            "Asteroid ANTHONY",
+            null
+          ],
+          [
+            null,
+            "2a",
+            "SAM Bidexterous",
+            "2b",
+            "Multi-Taskin' ASHTON",
+            null
+          ],
+          [
+            null,
+            "3a",
+            "Internal MORGAN",
+            "3b",
+            "Demonic DANIELLE",
+            null
+          ],
+          [
+            null,
+            "4a",
+            "MATT Mobile",
+            "4b",
+            "Batty BRAD",
+            null
+          ],
+          [
+            null,
+            "5a",
+            "MARTY Mucous",
+            "5b",
+            "Runny RYAN",
+            null
+          ],
+          [
+            null,
+            "6a",
+            "Matrix MIGUEL",
+            "6b",
+            "Skinned JIM",
+            null
+          ],
+          [
+            null,
+            "7a",
+            "ANN Urism",
+            "7b",
+            "ESTHER Basket",
+            null
+          ],
+          [
+            null,
+            "8a",
+            "NORMAN Notwell",
+            "8b",
+            "VINCENT Van Gross",
+            null
+          ],
+          [
+            null,
+            "9a",
+            "Furious GEORGE",
+            "9b",
+            "King KYLE",
+            null
+          ],
+          [
+            null,
+            "10a",
+            "Headless HEATHER",
+            "10b",
+            "Head ALEXIS",
+            null
+          ],
+          [
+            null,
+            "11a",
+            "Slam-Dunk DYLAN",
+            "11b",
+            "Jumpshot JOSH",
+            null
+          ],
+          [
+            null,
+            "12a",
+            "Heavin' HUNTER",
+            "12b",
+            "Rabbit CHASE",
+            null
+          ],
+          [
+            null,
+            "13a",
+            "Inmate NATE",
+            "13b",
+            "Last-Leg LUKE",
+            null
+          ],
+          [
+            null,
+            "14a",
+            "Regurgita-TED",
+            "14b",
+            "ZACK Snack",
+            null
+          ],
+          [
+            null,
+            "15a",
+            "Armless AARON",
+            "15b",
+            "Unarmed ADRIAN",
+            null
+          ],
+          [
+            null,
+            "16a",
+            "AL Poe",
+            "16b",
+            "Gnawed CLAUDE",
+            null
+          ],
+          [
+            null,
+            "17a",
+            "Red-Eye ROB",
+            "17b",
+            "Pink-Eye GUY",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "ANS6",
+        "row_count": 43,
+        "preview": [
+          [
+            "All New Series 6 — Base Set Checklist"
+          ],
+          [
+            "Release: 2007  |  Sticker numbers: 1a-40a and 1b-40b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "1a",
+            "Orange JULIUS",
+            "1b",
+            "Peeled NEAL",
+            null
+          ],
+          [
+            null,
+            "2a",
+            "Showerin' HOWARD",
+            "2b",
+            "Rinsin' VINCENT",
+            null
+          ],
+          [
+            null,
+            "3a",
+            "Me Too LOU",
+            "3b",
+            "Mirror MAX",
+            null
+          ],
+          [
+            null,
+            "4a",
+            "Jess MARRIED",
+            "4b",
+            "Married MIA",
+            null
+          ],
+          [
+            null,
+            "5a",
+            "Canned CARL",
+            "5b",
+            "Dogged DOUG",
+            null
+          ],
+          [
+            null,
+            "6a",
+            "CARTER Farter",
+            "6b",
+            "CURTIS Blow",
+            null
+          ],
+          [
+            null,
+            "7a",
+            "Hangin' HAYDEN",
+            "7b",
+            "Hung HUNTER",
+            null
+          ],
+          [
+            null,
+            "8a",
+            "ROD n' Reel",
+            "8b",
+            "Fisher MANNY",
+            null
+          ],
+          [
+            null,
+            "9a",
+            "CAROL-Sel",
+            "9b",
+            "MARY Go Round",
+            null
+          ],
+          [
+            null,
+            "10a",
+            "Nested ERNESTO",
+            "10b",
+            "Elliot NEST",
+            null
+          ],
+          [
+            null,
+            "11a",
+            "Snakes In DWAYNE",
+            "11b",
+            "Tapeworm TANNER",
+            null
+          ],
+          [
+            null,
+            "12a",
+            "Blown Away RAY",
+            "12b",
+            "Over Blown RAMON",
+            null
+          ],
+          [
+            null,
+            "13a",
+            "TARA Too",
+            "13b",
+            "Naughty NATALIE",
+            null
+          ],
+          [
+            null,
+            "14a",
+            "Deli CONNOR",
+            "14b",
+            "COLE Cut",
+            null
+          ],
+          [
+            null,
+            "15a",
+            "Axe In JACKSON",
+            "15b",
+            "Stumped STEVE",
+            null
+          ],
+          [
+            null,
+            "16a",
+            "Hacked HOGAN",
+            "16b",
+            "RUSSEL Mania",
+            null
+          ],
+          [
+            null,
+            "17a",
+            "SCOTT Pocket",
+            "17b",
+            "CAL Zoned",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "ANS7",
+        "row_count": 58,
+        "preview": [
+          [
+            "All New Series 7 — Base Set Checklist"
+          ],
+          [
+            "Release: 2008  |  Sticker numbers: 1a-55a and 1b-55b  |  Base set: 110 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "1a",
+            "TY Dee Knot",
+            "1b",
+            "Ty DEE Knot",
+            null
+          ],
+          [
+            null,
+            "2a",
+            "LINDSAY Lo-Life",
+            "2b",
+            "Snotty SARA",
+            null
+          ],
+          [
+            null,
+            "3a",
+            "Offence SPENCE",
+            "3b",
+            "Rebound ROY",
+            null
+          ],
+          [
+            null,
+            "4a",
+            "Knifin' IVAN",
+            "4b",
+            "Gin SUE",
+            null
+          ],
+          [
+            null,
+            "5a",
+            "Space CHASE",
+            "5b",
+            "Cosmic RAY",
+            null
+          ],
+          [
+            null,
+            "6a",
+            "MORGAN Donor",
+            "6b",
+            "DI Sect",
+            null
+          ],
+          [
+            null,
+            "7a",
+            "DREW Drool",
+            "7b",
+            "Flood TED",
+            null
+          ],
+          [
+            null,
+            "8a",
+            "Big Top TONY",
+            "8b",
+            "Ol' Faith PHIL",
+            null
+          ],
+          [
+            null,
+            "9a",
+            "Deodor BRENT",
+            "9b",
+            "Roll On ROB",
+            null
+          ],
+          [
+            null,
+            "10a",
+            "Spartan MARTIN",
+            "10b",
+            "Warrior WARREN",
+            null
+          ],
+          [
+            null,
+            "11a",
+            "Stormy HEATHER",
+            "11b",
+            "GAIL Force Wind",
+            null
+          ],
+          [
+            null,
+            "12a",
+            "VINNY Son",
+            "12b",
+            "Deer HUNTER",
+            null
+          ],
+          [
+            null,
+            "13a",
+            "Pee-On LEON",
+            "13b",
+            "Ski CLIFF",
+            null
+          ],
+          [
+            null,
+            "14a",
+            "Coral CARSON",
+            "14b",
+            "CORA Reef",
+            null
+          ],
+          [
+            null,
+            "15a",
+            "Prime NATE",
+            "15b",
+            "Sim IAN",
+            null
+          ],
+          [
+            null,
+            "16a",
+            "Ceiling FRAM",
+            "16b",
+            "Head LES",
+            null
+          ],
+          [
+            null,
+            "17a",
+            "O.J. JOSÉ",
+            "17b",
+            "Juiced JAYDEN",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS1",
+        "row_count": 44,
+        "preview": [
+          [
+            "Original Series 1 — Base Set Checklist"
+          ],
+          [
+            "Release: June 1985  |  Sticker numbers: 1a-41a and 1b-41b  |  Base set: 82 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "1a",
+            "Nasty NICK",
+            "1b",
+            "Evil EDDIE",
+            null
+          ],
+          [
+            null,
+            "2a",
+            "Junkfood JOHN",
+            "2b",
+            "RAY Decay",
+            null
+          ],
+          [
+            null,
+            "3a",
+            "Up CHUCK",
+            "3b",
+            "Heavin' STEVEN",
+            null
+          ],
+          [
+            null,
+            "4a",
+            "Fryin' BRIAN",
+            "4b",
+            "Electric BILL",
+            null
+          ],
+          [
+            null,
+            "5a",
+            "Dead TED",
+            "5b",
+            "JAY Decay",
+            null
+          ],
+          [
+            null,
+            "6a",
+            "ART Apart",
+            "6b",
+            "Busted BOB",
+            null
+          ],
+          [
+            null,
+            "7a",
+            "Stormy HEATHER",
+            "7b",
+            "APRIL Showers",
+            null
+          ],
+          [
+            null,
+            "8a",
+            "ADAM Bomb",
+            "8b",
+            "Blasted BILLY",
+            null
+          ],
+          [
+            null,
+            "9a",
+            "Boozin' BRUCE",
+            "9b",
+            "Drunk KEN",
+            null
+          ],
+          [
+            null,
+            "10a",
+            "Tee-Vee STEVIE",
+            "10b",
+            "Geeky GARY",
+            null
+          ],
+          [
+            null,
+            "11a",
+            "Itchy RICHIE",
+            "11b",
+            "Bugged BERT",
+            null
+          ],
+          [
+            null,
+            "12a",
+            "Furry FRAN",
+            "12b",
+            "Hairy MARY",
+            null
+          ],
+          [
+            null,
+            "13a",
+            "Ashcan ANDY",
+            "13b",
+            "Spacey STACY",
+            null
+          ],
+          [
+            null,
+            "14a",
+            "Potty SCOTTY",
+            "14b",
+            "JASON Basin",
+            null
+          ],
+          [
+            null,
+            "15a",
+            "Ailin' AL",
+            "15b",
+            "Mauled PAUL",
+            null
+          ],
+          [
+            null,
+            "16a",
+            "Weird WENDY",
+            "16b",
+            "Haggy MAGGIE",
+            null
+          ],
+          [
+            null,
+            "17a",
+            "Wacky JACKIE",
+            "17b",
+            "Loony LENNY",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS2",
+        "row_count": 45,
+        "preview": [
+          [
+            "Original Series 2 — Base Set Checklist"
+          ],
+          [
+            "Release: October 1985  |  Sticker numbers: 42a-83a and 42b-83b  |  Base set: 84 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "42a",
+            "PATTY Putty",
+            "42b",
+            "Muggin' MEGAN",
+            null
+          ],
+          [
+            null,
+            "43a",
+            "Smelly KELLY",
+            "43b",
+            "DOUG Plug",
+            null
+          ],
+          [
+            null,
+            "44a",
+            "SY Clops",
+            "44b",
+            "One-Eyed JACK",
+            null
+          ],
+          [
+            null,
+            "45a",
+            "Leaky LINDSAY",
+            "45b",
+            "Messy TESSIE",
+            null
+          ],
+          [
+            null,
+            "46a",
+            "Rappin' RON",
+            "46b",
+            "RAY Gun",
+            null
+          ],
+          [
+            null,
+            "47a",
+            "Disgustin' JUSTIN",
+            "47b",
+            "Vile KYLE",
+            null
+          ],
+          [
+            null,
+            "48a",
+            "Tongue Tied TIM",
+            "48b",
+            "MARTY Mouthful",
+            null
+          ],
+          [
+            null,
+            "49a",
+            "Double HEATHER",
+            "49b",
+            "Schizo FRAN / FRAN FRAN",
+            null
+          ],
+          [
+            null,
+            "50a",
+            "Mad DONNA",
+            "50b",
+            "Nutty NICOLE",
+            null
+          ],
+          [
+            null,
+            "51a",
+            "RUSSELL Muscle",
+            "51b",
+            "BRETT Sweat",
+            null
+          ],
+          [
+            null,
+            "52a",
+            "Dirty HARRY",
+            "52b",
+            "ROB Slob",
+            null
+          ],
+          [
+            null,
+            "53a",
+            "Jolted JOEL",
+            "53b",
+            "Live MIKE",
+            null
+          ],
+          [
+            null,
+            "54a",
+            "Fryin' RYAN",
+            "54b",
+            "Charred CHAD",
+            null
+          ],
+          [
+            null,
+            "55a",
+            "Hairy GARY",
+            "55b",
+            "Brutal BRAD",
+            null
+          ],
+          [
+            null,
+            "56a",
+            "Hairy CARRIE",
+            "56b",
+            "Brutal BRIDGET",
+            null
+          ],
+          [
+            null,
+            "57a",
+            "TOMMY Gun",
+            "57b",
+            "Dead FRED",
+            null
+          ],
+          [
+            null,
+            "58a",
+            "Cracked JACK",
+            "58b",
+            "Soft Boiled SAM",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS3",
+        "row_count": 44,
+        "preview": [
+          [
+            "Original Series 3 — Base Set Checklist"
+          ],
+          [
+            "Release: January 1986  |  Sticker numbers: 84a-124a and 84b-124b  |  Base set: 82 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "84a",
+            "JOE Blow",
+            "84b",
+            "ROD Wad",
+            null
+          ],
+          [
+            null,
+            "85a",
+            "Stuck CHUCK",
+            "85b",
+            "Pinned LYNN",
+            null
+          ],
+          [
+            null,
+            "86a",
+            "Horsey HENRY",
+            "86b",
+            "Galloping GLEN",
+            null
+          ],
+          [
+            null,
+            "87a",
+            "Hot Head HARVEY",
+            "87b",
+            "ROY Bot",
+            null
+          ],
+          [
+            null,
+            "88a",
+            "DINAH Saur",
+            "88b",
+            "FARAH Fossil",
+            null
+          ],
+          [
+            null,
+            "89a",
+            "Hurt CURT",
+            "89b",
+            "PAT Splat",
+            null
+          ],
+          [
+            null,
+            "90a",
+            "Stoned SEAN",
+            "90b",
+            "Thick VIC",
+            null
+          ],
+          [
+            null,
+            "91a",
+            "BLAKE Flake",
+            "91b",
+            "Hippie SKIPPY",
+            null
+          ],
+          [
+            null,
+            "92a",
+            "MARVIN Gardens",
+            "92b",
+            "Spittin' SPENCER",
+            null
+          ],
+          [
+            null,
+            "93a",
+            "DREW Blood",
+            "93b",
+            "Bustin' DUSTIN",
+            null
+          ],
+          [
+            null,
+            "94a",
+            "Bruised LEE",
+            "94b",
+            "Karate KATE",
+            null
+          ],
+          [
+            null,
+            "95a",
+            "Grim JIM",
+            "95b",
+            "BETH Death",
+            null
+          ],
+          [
+            null,
+            "96a",
+            "Distorted DOT",
+            "96b",
+            "Mirror IMOGENE",
+            null
+          ],
+          [
+            null,
+            "97a",
+            "Punchy PERRY",
+            "97b",
+            "Creamed KEITH",
+            null
+          ],
+          [
+            null,
+            "98a",
+            "CHARLOTTE Web",
+            "98b",
+            "DIDI T.",
+            null
+          ],
+          [
+            null,
+            "99a",
+            "Beaky BECKY",
+            "99b",
+            "Picky MICKEY",
+            null
+          ],
+          [
+            null,
+            "100a",
+            "ALI Gator",
+            "100b",
+            "Marshy MARSHALL",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS4",
+        "row_count": 45,
+        "preview": [
+          [
+            "Original Series 4 — Base Set Checklist"
+          ],
+          [
+            "Release: May 1986  |  Sticker numbers: 125a-166a and 125b-166b  |  Base set: 84 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "125a",
+            "HOLLY Wood",
+            "125b",
+            "Woody ALAN / Oak KAY",
+            null
+          ],
+          [
+            null,
+            "126a",
+            "Armpit BRITT",
+            "126b",
+            "Shaggy AGGIE",
+            null
+          ],
+          [
+            null,
+            "127a",
+            "Travelin' TRAVIS",
+            "127b",
+            "Flat TYLER",
+            null
+          ],
+          [
+            null,
+            "128a",
+            "Sloshed JOSH",
+            "128b",
+            "Low CAL",
+            null
+          ],
+          [
+            null,
+            "129a",
+            "Second Hand ROSE",
+            "129b",
+            "Trashed TRACY",
+            null
+          ],
+          [
+            null,
+            "130a",
+            "NICKY HICKEY",
+            "130b",
+            "HANK E. Panky",
+            null
+          ],
+          [
+            null,
+            "131a",
+            "Stuffed STEPHEN",
+            "131b",
+            "RUTHERFORD B. Hay",
+            null
+          ],
+          [
+            null,
+            "132a",
+            "Bony TONY",
+            "132b",
+            "Unzipped ZACK",
+            null
+          ],
+          [
+            null,
+            "133a",
+            "Furry MURRAY",
+            "133b",
+            "Foxy FRANCES",
+            null
+          ],
+          [
+            null,
+            "134a",
+            "Hip KIP",
+            "134b",
+            "WALT Witless",
+            null
+          ],
+          [
+            null,
+            "135a",
+            "ROCK E. Horror",
+            "135b",
+            "MARTY Gras",
+            null
+          ],
+          [
+            null,
+            "136a",
+            "Swollen SUE ELLEN",
+            "136b",
+            "Bloated BLAIR",
+            null
+          ],
+          [
+            null,
+            "137a",
+            "MAX Axe",
+            "137b",
+            "Deadly DUDLEY",
+            null
+          ],
+          [
+            null,
+            "138a",
+            "Alien IAN",
+            "138b",
+            "Outerspace CHASE",
+            null
+          ],
+          [
+            null,
+            "139a",
+            "Double IRIS",
+            "139b",
+            "4-Eyed IDA",
+            null
+          ],
+          [
+            null,
+            "140a",
+            "Mouth PHIL",
+            "140b",
+            "Tooth LES",
+            null
+          ],
+          [
+            null,
+            "141a",
+            "ASHLEY Can",
+            "141b",
+            "GRETA Garbage",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS5",
+        "row_count": 43,
+        "preview": [
+          [
+            "Original Series 5 — Base Set Checklist"
+          ],
+          [
+            "Release: August 1986  |  Sticker numbers: 167a-206a and 167b-206b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "167a",
+            "MICK Dagger",
+            "167b",
+            "Slayed SLADE",
+            null
+          ],
+          [
+            null,
+            "168a",
+            "Handy RANDY",
+            "168b",
+            "JORDAN Nuts",
+            null
+          ],
+          [
+            null,
+            "169a",
+            "DEE Faced",
+            "169b",
+            "TERRI Cloth",
+            null
+          ],
+          [
+            null,
+            "170a",
+            "RICHIE Retch",
+            "170b",
+            "LUKE Puke",
+            null
+          ],
+          [
+            null,
+            "171a",
+            "WILLIE Wipe-Out",
+            "171b",
+            "SPENCER Dispenser",
+            null
+          ],
+          [
+            null,
+            "172a",
+            "NAT Nerd",
+            "172b",
+            "CLARK Can't",
+            null
+          ],
+          [
+            null,
+            "173a",
+            "Menaced DENNIS",
+            "173b",
+            "Wormy SHERMY",
+            null
+          ],
+          [
+            null,
+            "174a",
+            "FRED Thread",
+            "174b",
+            "Repaired REX",
+            null
+          ],
+          [
+            null,
+            "175a",
+            "Windy WINSTON",
+            "175b",
+            "JOHNNY One-Note",
+            null
+          ],
+          [
+            null,
+            "176a",
+            "Condo-MINNIE",
+            "176b",
+            "BILL Ding",
+            null
+          ],
+          [
+            null,
+            "177a",
+            "Meltin' MILTON",
+            "177b",
+            "Lazy LOUIE",
+            null
+          ],
+          [
+            null,
+            "178a",
+            "EARL Painting",
+            "178b",
+            "Blue-Boy GEORGE",
+            null
+          ],
+          [
+            null,
+            "179a",
+            "MOE Skeeto",
+            "179b",
+            "Sting RAY",
+            null
+          ],
+          [
+            null,
+            "180a",
+            "Haunted HOLLIS",
+            "180b",
+            "Batty BARNEY",
+            null
+          ],
+          [
+            null,
+            "181a",
+            "CLIFF Hanger",
+            "181b",
+            "Neck TY",
+            null
+          ],
+          [
+            null,
+            "182a",
+            "Sprayed WADE",
+            "182b",
+            "Tagged TAD",
+            null
+          ],
+          [
+            null,
+            "183a",
+            "Diaper DAN",
+            "183b",
+            "Pinned PENNY",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS6",
+        "row_count": 47,
+        "preview": [
+          [
+            "Original Series 6 — Base Set Checklist"
+          ],
+          [
+            "Release: November 1986  |  Sticker numbers: 207a-250a and 207b-250b  |  Base set: 88 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "207a",
+            "Over FLO",
+            "207b",
+            "Moist JOYCE",
+            null
+          ],
+          [
+            null,
+            "208a",
+            "JOEL Hole",
+            "208b",
+            "Teed-Off TOM",
+            null
+          ],
+          [
+            null,
+            "209a",
+            "Whacked-Up WALLY",
+            "209b",
+            "Paddlin' MADELINE",
+            null
+          ],
+          [
+            null,
+            "210a",
+            "Intense PAYNE",
+            "210b",
+            "First ADA",
+            null
+          ],
+          [
+            null,
+            "211a",
+            "See More SEYMOUR",
+            "211b",
+            "Coy ROY",
+            null
+          ],
+          [
+            null,
+            "212a",
+            "Upliftin' CLIFTON",
+            "212b",
+            "Air-Head JED",
+            null
+          ],
+          [
+            null,
+            "213a",
+            "OTTO Whack",
+            "213b",
+            "ELLIOT Mess",
+            null
+          ],
+          [
+            null,
+            "214a",
+            "Off-Color CLARA",
+            "214b",
+            "Brushed-Off BRENDA",
+            null
+          ],
+          [
+            null,
+            "215a",
+            "Gnawing NORA",
+            "215b",
+            "Nervous NELLIE",
+            null
+          ],
+          [
+            null,
+            "216a",
+            "Tiny TIM",
+            "216b",
+            "Small SAUL",
+            null
+          ],
+          [
+            null,
+            "217a",
+            "Trashy TRUDY",
+            "217b",
+            "ROSE Dispose",
+            null
+          ],
+          [
+            null,
+            "218a",
+            "TOM Thumb",
+            "218b",
+            "BRIDGET Digit",
+            null
+          ],
+          [
+            null,
+            "219a",
+            "GEORGE Washingdone",
+            "219b",
+            "Pressed PRESTON",
+            null
+          ],
+          [
+            null,
+            "220a",
+            "JOAN Clone",
+            "220b",
+            "Warty WARD",
+            null
+          ],
+          [
+            null,
+            "221a",
+            "Cracked CRYSTAL",
+            "221b",
+            "Shrill JILL",
+            null
+          ],
+          [
+            null,
+            "222a",
+            "TROY Toy",
+            "222b",
+            "Loose SPRING",
+            null
+          ],
+          [
+            null,
+            "223a",
+            "LOLLY POPPY",
+            "223b",
+            "LILY Popped",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS7",
+        "row_count": 45,
+        "preview": [
+          [
+            "Original Series 7 — Base Set Checklist"
+          ],
+          [
+            "Release: February 1987  |  Sticker numbers: 251a-292a and 251b-292b  |  Base set: 84 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "251a",
+            "Barfin' BARBARA",
+            "251b",
+            "VALERIE Vomit",
+            null
+          ],
+          [
+            null,
+            "252a",
+            "Milky WAYNE",
+            "252b",
+            "Dairy CARI",
+            null
+          ],
+          [
+            null,
+            "253a",
+            "RUSS Pus",
+            "253b",
+            "LOUISE Squeeze",
+            null
+          ],
+          [
+            null,
+            "254a",
+            "CHRIS Mess",
+            "254b",
+            "SANDY Clod",
+            null
+          ],
+          [
+            null,
+            "255a",
+            "On The MARK",
+            "255b",
+            "Bull's IRA",
+            null
+          ],
+          [
+            null,
+            "256a",
+            "JACK Pot",
+            "256b",
+            "Monte CARLO",
+            null
+          ],
+          [
+            null,
+            "257a",
+            "Cut-Up CARMEN",
+            "257b",
+            "Dotted LIONEL",
+            null
+          ],
+          [
+            null,
+            "258a",
+            "MICKEY Mouths",
+            "258b",
+            "Oral LAUREL",
+            null
+          ],
+          [
+            null,
+            "259a",
+            "Grilled GIL",
+            "259b",
+            "Well DON",
+            null
+          ],
+          [
+            null,
+            "260a",
+            "ADAM Boom",
+            "260b",
+            "Blasted BILLY II",
+            null
+          ],
+          [
+            null,
+            "261a",
+            "Gooey HUEY",
+            "261b",
+            "BOBBI Booger",
+            null
+          ],
+          [
+            null,
+            "262a",
+            "Brainless BRYAN",
+            "262b",
+            "Jughead TED",
+            null
+          ],
+          [
+            null,
+            "263a",
+            "VINCENT Van Gone",
+            "263b",
+            "Modern ART",
+            null
+          ],
+          [
+            null,
+            "264a",
+            "PETE Seat",
+            "264b",
+            "NOEL Bowl",
+            null
+          ],
+          [
+            null,
+            "265a",
+            "Curly SHIRLEY",
+            "265b",
+            "Blown JOAN",
+            null
+          ],
+          [
+            null,
+            "266a",
+            "ROY L. Flush",
+            "266b",
+            "Shuffled SHERMAN",
+            null
+          ],
+          [
+            null,
+            "267a",
+            "Tongue Tied TINA",
+            "267b",
+            "Braided BRANDY",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS8",
+        "row_count": 45,
+        "preview": [
+          [
+            "Original Series 8 — Base Set Checklist"
+          ],
+          [
+            "Release: April 1987  |  Sticker numbers: 293a-334a and 293b-334b  |  Base set: 84 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "293a",
+            "Explorin' NORMAN",
+            "293b",
+            "Drillin' DYLAN",
+            null
+          ],
+          [
+            null,
+            "294a",
+            "Weird WENDELL",
+            "294b",
+            "LUKE At Me",
+            null
+          ],
+          [
+            null,
+            "295a",
+            "CHARLIE Horse",
+            "295b",
+            "Amusement PARKER",
+            null
+          ],
+          [
+            null,
+            "296a",
+            "Plucked DAISY",
+            "296b",
+            "Wiltin' MILTON",
+            null
+          ],
+          [
+            null,
+            "297a",
+            "YUL Tied",
+            "297b",
+            "MURRAY Christmas",
+            null
+          ],
+          [
+            null,
+            "298a",
+            "Bloody MARY",
+            "298b",
+            "DONNA Donor",
+            null
+          ],
+          [
+            null,
+            "299a",
+            "BUCK Puck",
+            "299b",
+            "LOWELL Goal",
+            null
+          ],
+          [
+            null,
+            "300a",
+            "CORRINA Corona",
+            "300b",
+            "Smoky JOE",
+            null
+          ],
+          [
+            null,
+            "301a",
+            "Bowling ELAINE",
+            "301b",
+            "MIKE Strike",
+            null
+          ],
+          [
+            null,
+            "302a",
+            "Mixed-Up MICK",
+            "302b",
+            "Artificial MITCHELL",
+            null
+          ],
+          [
+            null,
+            "303a",
+            "Hung Up HANK",
+            "303b",
+            "Coat Rack ZACK",
+            null
+          ],
+          [
+            null,
+            "304a",
+            "Rubbin' ROBYN",
+            "304b",
+            "Soapy OPIE",
+            null
+          ],
+          [
+            null,
+            "305a",
+            "Grate SCOTT",
+            "305b",
+            "REGGIE Veggie",
+            null
+          ],
+          [
+            null,
+            "306a",
+            "MIDGE Fridge",
+            "306b",
+            "Leftover GROVER",
+            null
+          ],
+          [
+            null,
+            "307a",
+            "Divin' IVAN",
+            "307b",
+            "WALTER Sport",
+            null
+          ],
+          [
+            null,
+            "308a",
+            "FRITZ Spritz",
+            "308b",
+            "ELLA P. Record",
+            null
+          ],
+          [
+            null,
+            "309a",
+            "Heartless HAL",
+            "309b",
+            "BOWEN Arrow",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS9",
+        "row_count": 47,
+        "preview": [
+          [
+            "Original Series 9 — Base Set Checklist"
+          ],
+          [
+            "Release: June 1987  |  Sticker numbers: 335a-378a and 335b-378b  |  Base set: 88 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "335a",
+            "Cute TIPPI",
+            "335b",
+            "Waxy WENDY",
+            null
+          ],
+          [
+            null,
+            "336a",
+            "Laser RAY",
+            "336b",
+            "Sizzlin' SID",
+            null
+          ],
+          [
+            null,
+            "337a",
+            "Early BERT",
+            "337b",
+            "Rotten ROBIN",
+            null
+          ],
+          [
+            null,
+            "338a",
+            "See-SAWYER",
+            "338b",
+            "Teeter TODD",
+            null
+          ],
+          [
+            null,
+            "339a",
+            "Snot Rope HOPE",
+            "339b",
+            "Drippy DEBBIE",
+            null
+          ],
+          [
+            null,
+            "340a",
+            "Half-Baked BETTY",
+            "340b",
+            "Rollin' ROLANDA",
+            null
+          ],
+          [
+            null,
+            "341a",
+            "Juicy BRUCE",
+            "341b",
+            "Fruity RUDY",
+            null
+          ],
+          [
+            null,
+            "342a",
+            "JIM Equipment",
+            "342b",
+            "BUDDY Builder",
+            null
+          ],
+          [
+            null,
+            "343a",
+            "Con VIC",
+            "343b",
+            "AL Catraz",
+            null
+          ],
+          [
+            null,
+            "344a",
+            "PERRY Chute",
+            "344b",
+            "Rip CORD",
+            null
+          ],
+          [
+            null,
+            "345a",
+            "CYRIL Bowl",
+            "345b",
+            "Soggy OGGIE",
+            null
+          ],
+          [
+            null,
+            "346a",
+            "Peeled PAUL",
+            "346b",
+            "Skin LES",
+            null
+          ],
+          [
+            null,
+            "347a",
+            "Dam DAN",
+            "347b",
+            "MIKE Dike",
+            null
+          ],
+          [
+            null,
+            "348a",
+            "Plane JANE",
+            "348b",
+            "WOODY Shop",
+            null
+          ],
+          [
+            null,
+            "349a",
+            "Polluted PERCY",
+            "349b",
+            "Barnacle BILL",
+            null
+          ],
+          [
+            null,
+            "350a",
+            "MISTY Suds",
+            "350b",
+            "AMELIA Airhead",
+            null
+          ],
+          [
+            null,
+            "351a",
+            "CHERYL Peril",
+            "351b",
+            "Deflatin' NATHAN",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS10",
+        "row_count": 42,
+        "preview": [
+          [
+            "Original Series 10 — Base Set Checklist"
+          ],
+          [
+            "Release: September 1987  |  Sticker numbers: 379a-417a and 379b-417b  |  Base set: 78 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "379a",
+            "Locked DORIAN",
+            "379b",
+            "SIDNEY Kidney",
+            null
+          ],
+          [
+            null,
+            "380a",
+            "Vermin HERMAN",
+            "380b",
+            "Gullivered TRAVIS",
+            null
+          ],
+          [
+            null,
+            "381a",
+            "Ground CHUCK",
+            "381b",
+            "Lean JEAN",
+            null
+          ],
+          [
+            null,
+            "382a",
+            "Good-Bye HY",
+            "382b",
+            "Farewell MEL",
+            null
+          ],
+          [
+            null,
+            "383a",
+            "Itchy MITCH",
+            "383b",
+            "Raked JAKE",
+            null
+          ],
+          [
+            null,
+            "384a",
+            "Flamin' RAYMOND",
+            "384b",
+            "Hot TODDY",
+            null
+          ],
+          [
+            null,
+            "385a",
+            "PHIL'Er Up",
+            "385b",
+            "Chuckin' CHARLIE",
+            null
+          ],
+          [
+            null,
+            "386a",
+            "Snotty DOTTY",
+            "386b",
+            "Frozen FLO",
+            null
+          ],
+          [
+            null,
+            "387a",
+            "Fatty MADDIE",
+            "387b",
+            "CORA Corset",
+            null
+          ],
+          [
+            null,
+            "388a",
+            "Facey TRACIE",
+            "388b",
+            "Heads UPTON",
+            null
+          ],
+          [
+            null,
+            "389a",
+            "Dire RITA",
+            "389b",
+            "Overflow JOE",
+            null
+          ],
+          [
+            null,
+            "390a",
+            "Connecting DOTS",
+            "390b",
+            "Twinny VINNIE",
+            null
+          ],
+          [
+            null,
+            "391a",
+            "Glass ISAAC",
+            "391b",
+            "False IRIS",
+            null
+          ],
+          [
+            null,
+            "392a",
+            "ANN Chovie",
+            "392b",
+            "Sardine CANDICE",
+            null
+          ],
+          [
+            null,
+            "393a",
+            "JESS Express",
+            "393b",
+            "Choo-Choo TRINA",
+            null
+          ],
+          [
+            null,
+            "394a",
+            "BARB Wire",
+            "394b",
+            "Play PENNY",
+            null
+          ],
+          [
+            null,
+            "395a",
+            "Paved DAVE",
+            "395b",
+            "Run-Over GROVER",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS11",
+        "row_count": 45,
+        "preview": [
+          [
+            "Original Series 11 — Base Set Checklist"
+          ],
+          [
+            "Release: December 1987  |  Sticker numbers: 418a-459a and 418b-459b  |  Base set: 84 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "418a",
+            "LUCY Lock-It",
+            "418b",
+            "Shut Up SHIRLEY",
+            null
+          ],
+          [
+            null,
+            "419a",
+            "MEG-A-Volt",
+            "419b",
+            "Charged MARGE",
+            null
+          ],
+          [
+            null,
+            "420a",
+            "Spanked HANK",
+            "420b",
+            "Spikey SONDRA",
+            null
+          ],
+          [
+            null,
+            "421a",
+            "Groovy GREG",
+            "421b",
+            "Combin' HARRY",
+            null
+          ],
+          [
+            null,
+            "422a",
+            "SHERI Cola",
+            "422b",
+            "All Night DINAH",
+            null
+          ],
+          [
+            null,
+            "423a",
+            "Hungry IVAN",
+            "423b",
+            "SY Sty",
+            null
+          ],
+          [
+            null,
+            "424a",
+            "Rainy STORM",
+            "424b",
+            "Lightning LINDA",
+            null
+          ],
+          [
+            null,
+            "425a",
+            "DENNY Saur",
+            "425b",
+            "RIP Til",
+            null
+          ],
+          [
+            null,
+            "426a",
+            "Quenching QUINCY",
+            "426b",
+            "Squirtin' BURTON",
+            null
+          ],
+          [
+            null,
+            "427a",
+            "Ripped FLETCH",
+            "427b",
+            "Taped TATE",
+            null
+          ],
+          [
+            null,
+            "428a",
+            "LOTTA Litter",
+            "428b",
+            "Garbage Mouth GILBERT",
+            null
+          ],
+          [
+            null,
+            "429a",
+            "Laundry MATT",
+            "429b",
+            "Drip-Dry DRU",
+            null
+          ],
+          [
+            null,
+            "430a",
+            "Taste BUD",
+            "430b",
+            "Salivatin' SAL",
+            null
+          ],
+          [
+            null,
+            "431a",
+            "Pollutin' NEWTON",
+            "431b",
+            "Empty Head JED",
+            null
+          ],
+          [
+            null,
+            "432a",
+            "Packed MAC",
+            "432b",
+            "SUE Case",
+            null
+          ],
+          [
+            null,
+            "433a",
+            "Porcelain LYNN",
+            "433b",
+            "ARLENE Latrine",
+            null
+          ],
+          [
+            null,
+            "434a",
+            "HOLLY Daze",
+            "434b",
+            "Joyous NOEL",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS12",
+        "row_count": 44,
+        "preview": [
+          [
+            "Original Series 12 — Base Set Checklist"
+          ],
+          [
+            "Release: March 1988  |  Sticker numbers: 460a-500a and 460b-500b  |  Base set: 82 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "460a",
+            "Ball 'N SHANE",
+            "460b",
+            "Hard ROCKY",
+            null
+          ],
+          [
+            null,
+            "461a",
+            "MARA Thon",
+            "461b",
+            "Racy LACEY",
+            null
+          ],
+          [
+            null,
+            "462a",
+            "Half PRICE",
+            "462b",
+            "Checked-Out CHET",
+            null
+          ],
+          [
+            null,
+            "463a",
+            "Phooey To HUGH",
+            "463b",
+            "Razzin' ROSS",
+            null
+          ],
+          [
+            null,
+            "464a",
+            "Tongue Tied TEDDY",
+            "464b",
+            "Dressed To KILLIAN",
+            null
+          ],
+          [
+            null,
+            "465a",
+            "Upsy DAISYS",
+            "465b",
+            "Barfy BARBIES",
+            null
+          ],
+          [
+            null,
+            "466a",
+            "Seasick CECIL",
+            "466b",
+            "Dinner At EYTAN",
+            null
+          ],
+          [
+            null,
+            "467a",
+            "Tongue In CHICO",
+            "467b",
+            "NICK Lick",
+            null
+          ],
+          [
+            null,
+            "468a",
+            "Mummified CLYDE",
+            "468b",
+            "TWLYA Paper",
+            null
+          ],
+          [
+            null,
+            "469a",
+            "Upset TOMMY",
+            "469b",
+            "Tub O' LARS",
+            null
+          ],
+          [
+            null,
+            "470a",
+            "Quick SANDY",
+            "470b",
+            "ABRAHAM Sinkin'",
+            null
+          ],
+          [
+            null,
+            "471a",
+            "Freestyle KYLE",
+            "471b",
+            "Rad ROD",
+            null
+          ],
+          [
+            null,
+            "472a",
+            "WALTER Fall",
+            "472b",
+            "RONNY Nose",
+            null
+          ],
+          [
+            null,
+            "473a",
+            "Heavy MERYL",
+            "473b",
+            "One-Night STAN",
+            null
+          ],
+          [
+            null,
+            "474a",
+            "Sole Food SOL",
+            "474b",
+            "Gooey STUEY",
+            null
+          ],
+          [
+            null,
+            "475a",
+            "Road-Kill WILL",
+            "475b",
+            "Stop SY",
+            null
+          ],
+          [
+            null,
+            "476a",
+            "Barf Band BEN",
+            "476b",
+            "Off Key LEE",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS13",
+        "row_count": 43,
+        "preview": [
+          [
+            "Original Series 13 — Base Set Checklist"
+          ],
+          [
+            "Release: June 1988  |  Sticker numbers: 501a-540a and 501b-540b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "501a",
+            "Missing MARCIA",
+            "501b",
+            "Hidden HEIDI",
+            null
+          ],
+          [
+            null,
+            "502a",
+            "Gory LAURIE",
+            "502b",
+            "Undead NED",
+            null
+          ],
+          [
+            null,
+            "503a",
+            "LOUISE Trapeze",
+            "503b",
+            "3-Ring CYRIL",
+            null
+          ],
+          [
+            null,
+            "504a",
+            "COOPER Scooper",
+            "504b",
+            "JESS Desserts",
+            null
+          ],
+          [
+            null,
+            "505a",
+            "Sucked CHUCK",
+            "505b",
+            "Unsani-TERRY",
+            null
+          ],
+          [
+            null,
+            "506a",
+            "Tire JACK",
+            "506b",
+            "Crankin' FRANKLIN",
+            null
+          ],
+          [
+            null,
+            "507a",
+            "Target PRENTICE",
+            "507b",
+            "Blow HARDY",
+            null
+          ],
+          [
+            null,
+            "508a",
+            "BARRY Bomber",
+            "508b",
+            "Hi-Flyin' BRYAN",
+            null
+          ],
+          [
+            null,
+            "509a",
+            "Misfortune COOKIE",
+            "509b",
+            "Chow MAYNARD",
+            null
+          ],
+          [
+            null,
+            "510a",
+            "Grim KIM",
+            "510b",
+            "TAFFY Pull",
+            null
+          ],
+          [
+            null,
+            "511a",
+            "Puffy BUFFY",
+            "511b",
+            "Busty DUSTY",
+            null
+          ],
+          [
+            null,
+            "512a",
+            "SEYMOUR Barf",
+            "512b",
+            "KENT Stand It",
+            null
+          ],
+          [
+            null,
+            "513a",
+            "Repeatin' PETE",
+            "513b",
+            "Round ROBYNS",
+            null
+          ],
+          [
+            null,
+            "514a",
+            "Ampu-TED",
+            "514b",
+            "HANS Off",
+            null
+          ],
+          [
+            null,
+            "515a",
+            "Wretched RICHARD",
+            "515b",
+            "BILLY Ache",
+            null
+          ],
+          [
+            null,
+            "516a",
+            "Bubblin' LYNN",
+            "516b",
+            "Heavin' HEATHER",
+            null
+          ],
+          [
+            null,
+            "517a",
+            "CHESTER Drawers",
+            "517b",
+            "NATTY Dresser",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS14",
+        "row_count": 43,
+        "preview": [
+          [
+            "Original Series 14 — Base Set Checklist"
+          ],
+          [
+            "Release: September 1988  |  Sticker numbers: 541a-580a and 541b-580b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "541a",
+            "ROCCO Socko",
+            "541b",
+            "Destroyed BOYD",
+            null
+          ],
+          [
+            null,
+            "542a",
+            "Jugglin' JULIAN",
+            "542b",
+            "Up In The AARON",
+            null
+          ],
+          [
+            null,
+            "543a",
+            "Undersea LEE",
+            "543b",
+            "Sailin' WAYLON",
+            null
+          ],
+          [
+            null,
+            "544a",
+            "Zipped KIP",
+            "544b",
+            "JACK Tracks",
+            null
+          ],
+          [
+            null,
+            "545a",
+            "ARTIE Party",
+            "545b",
+            "Driftin' CLIFTON",
+            null
+          ],
+          [
+            null,
+            "546a",
+            "Modern MARLISE",
+            "546b",
+            "Abstract ABBY",
+            null
+          ],
+          [
+            null,
+            "547a",
+            "Cuckoo CLARK",
+            "547b",
+            "Bile LYLE",
+            null
+          ],
+          [
+            null,
+            "548a",
+            "WALT To Wall",
+            "548b",
+            "Nailed NOEL",
+            null
+          ],
+          [
+            null,
+            "549a",
+            "SHANNON Cannon",
+            "549b",
+            "Bomb SHELLY",
+            null
+          ],
+          [
+            null,
+            "550a",
+            "Violent VIOLA",
+            "550b",
+            "Sawin' SUSAN",
+            null
+          ],
+          [
+            null,
+            "551a",
+            "Rah Rah RONI",
+            "551b",
+            "Sis Boom BONNIE",
+            null
+          ],
+          [
+            null,
+            "552a",
+            "Half WHIT",
+            "552b",
+            "Lead-Head NED",
+            null
+          ],
+          [
+            null,
+            "553a",
+            "Cold Sore LENORE",
+            "553b",
+            "Kissy MISSY",
+            null
+          ],
+          [
+            null,
+            "554a",
+            "RUFUS Refuse",
+            "554b",
+            "Cleaned Up PARKER",
+            null
+          ],
+          [
+            null,
+            "555a",
+            "Alien ED",
+            "555b",
+            "Phone HOMER",
+            null
+          ],
+          [
+            null,
+            "556a",
+            "Mothy MARTHA",
+            "556b",
+            "Nailed NATALIE",
+            null
+          ],
+          [
+            null,
+            "557a",
+            "STU Brew",
+            "557b",
+            "Empty KEN",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "OS15",
+        "row_count": 43,
+        "preview": [
+          [
+            "Original Series 15 — Base Set Checklist"
+          ],
+          [
+            "Release: December 1988  |  Sticker numbers: 581a-620a and 581b-620b  |  Base set: 80 stickers"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "#",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "581a",
+            "SHEL Game",
+            "581b",
+            "3-Card MONTE",
+            null
+          ],
+          [
+            null,
+            "582a",
+            "Take-Out DINAH",
+            "582b",
+            "Chow MAME",
+            null
+          ],
+          [
+            null,
+            "583a",
+            "LYLE Tile",
+            "583b",
+            "HARRY Glyph",
+            null
+          ],
+          [
+            null,
+            "584a",
+            "Slimy HYMIE",
+            "584b",
+            "Crawlin' ROLLIN",
+            null
+          ],
+          [
+            null,
+            "585a",
+            "Picky NICK",
+            "585b",
+            "BEULAH Ghoul",
+            null
+          ],
+          [
+            null,
+            "586a",
+            "PETER Cheater",
+            "586b",
+            "DEAN List",
+            null
+          ],
+          [
+            null,
+            "587a",
+            "CORNELIA Flake",
+            "587b",
+            "MALA Nutrition",
+            null
+          ],
+          [
+            null,
+            "588a",
+            "Yo! GERT",
+            "588b",
+            "Ice Cream CONNIE",
+            null
+          ],
+          [
+            null,
+            "589a",
+            "Ecch BENEDICT",
+            "589b",
+            "Brain LES",
+            null
+          ],
+          [
+            null,
+            "590a",
+            "Little Leak LEN",
+            "590b",
+            "Snot-Ball SAUL",
+            null
+          ],
+          [
+            null,
+            "591a",
+            "FRANK Footer",
+            "591b",
+            "Dog Bites BOYD",
+            null
+          ],
+          [
+            null,
+            "592a",
+            "Extra DEXTER",
+            "592b",
+            "Flabby ABBY",
+            null
+          ],
+          [
+            null,
+            "593a",
+            "Footloose FRED",
+            "593b",
+            "Lucky LEW",
+            null
+          ],
+          [
+            null,
+            "594a",
+            "Tied DI",
+            "594b",
+            "Knotty LOTTIE",
+            null
+          ],
+          [
+            null,
+            "595a",
+            "MAL Practice",
+            "595b",
+            "Intensive CARRIE",
+            null
+          ],
+          [
+            null,
+            "596a",
+            "Sani KLAUS",
+            "596b",
+            "Sick NICK",
+            null
+          ],
+          [
+            null,
+            "597a",
+            "HARRY Armpits",
+            "597b",
+            "Under ARNIE",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Chrome1",
+        "row_count": 20,
+        "preview": [
+          [
+            "Chrome Series 1"
+          ],
+          [
+            "Release: August 2013  |  Base checklist: SAME as OS1 tab (same names/numbers, reprinted on chrome stock)"
+          ],
+          [
+            "What's new in this release:"
+          ],
+          [
+            "Base set (110 cards) = OS1's 82 cards reprinted on chrome stock with the SAME names/numbers as the OS1 tab, plus 14 new 'Lost GPK' characters (L1-L14) that never made the original 1985 cut. Also: 41 Concept Sketch inserts (John Pound pencil art, 1:6 packs), C-Name short prints (3rd name for select characters), multiple Refractor parallels, Superfractors, printing plates, and John Pound autographs."
+          ],
+          [
+            "New character checklist:"
+          ],
+          [
+            "Have (A)",
+            "#",
+            "A-Name",
+            "B-Name",
+            "Have (B)"
+          ],
+          [
+            null,
+            "L1a/b",
+            "Pickled PETE",
+            "Formaldehyde FRED",
+            null
+          ],
+          [
+            null,
+            "L2a/b",
+            "Baby ABIE",
+            "Missing LINC",
+            null
+          ],
+          [
+            null,
+            "L3a/b",
+            "Prickly PETE",
+            "Thorny BARB",
+            null
+          ],
+          [
+            null,
+            "L4a/b",
+            "Arach NED",
+            "Web JEB",
+            null
+          ],
+          [
+            null,
+            "L5a/b",
+            "Shadowy SHEILA",
+            "Vaporized VAL",
+            null
+          ],
+          [
+            null,
+            "L6a/b",
+            "Global WARREN",
+            "AL Pocalypse",
+            null
+          ],
+          [
+            null,
+            "L7a/b",
+            "Stitched STELLA",
+            "Patchwork PAULA",
+            null
+          ],
+          [
+            null,
+            "L8a/b",
+            "Slammed SLOAN",
+            "KEITH Out",
+            null
+          ],
+          [
+            null,
+            "L9a/b",
+            "Raisin' ELLA",
+            "Grape VI",
+            null
+          ],
+          [
+            null,
+            "L10a/b",
+            "Finger-Paintin' FIFI",
+            "LIBBY Stick",
+            null
+          ],
+          [
+            null,
+            "L11a/b",
+            "Scrawled SAUL",
+            "Bad ART",
+            null
+          ],
+          [
+            null,
+            "L12a/b",
+            "NOAH Parking",
+            "PETER Meter",
+            null
+          ],
+          [
+            null,
+            "L13a/b",
+            "Dead FLORA",
+            "Fetid FERN",
+            null
+          ],
+          [
+            null,
+            "L14a/b",
+            "Dunkin' DUNCAN",
+            "WILL Hung",
+            null
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Chrome2",
+        "row_count": 4,
+        "preview": [
+          [
+            "Chrome Series 2"
+          ],
+          [
+            "Release: 2014  |  Base checklist: SAME as OS2 tab (same names/numbers, reprinted on chrome stock)"
+          ],
+          [
+            "What's new in this release:"
+          ],
+          [
+            "Base set = OS2's 84 cards reprinted on chrome stock with the same names/numbers as the OS2 tab, plus a 'Returning GPK' subset reusing characters previously seen in the Flashback series (rather than brand-new 'Lost' characters). Also: a full Pencil Art insert set (John Pound rough sketches of all 42 OS2 characters), C-Name short prints, Gold Refractors, X-Fractors, and other parallel tiers."
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Chrome3",
+        "row_count": 4,
+        "preview": [
+          [
+            "Chrome Series 3"
+          ],
+          [
+            "Release: 2022  |  Base checklist: SAME as OS3 tab (same names/numbers, reprinted on chrome stock)"
+          ],
+          [
+            "What's new in this release:"
+          ],
+          [
+            "Base set = OS3's 82 cards reprinted on chrome stock with the same names/numbers as the OS3 tab. All-new addition: 18 brand-new cards featuring 9 new characters (art by Brent Engstrom, Joe Simko, David Gross, Smokin' Joe McWilliams), plus 20 artist autograph cards, C-Name short prints, and multiple Refractor/parallel tiers (Green, Purple, Prism, etc.)."
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Chrome4",
+        "row_count": 4,
+        "preview": [
+          [
+            "Chrome Series 4"
+          ],
+          [
+            "Release: 2021 (GPK Goes On Vacation)  |  Base checklist: SAME as OS4 tab (same names/numbers, reprinted on chrome stock)"
+          ],
+          [
+            "What's new in this release:"
+          ],
+          [
+            "Base set = OS4's 84 cards reprinted on chrome stock with the same names/numbers as the OS4 tab, plus new bonus characters and an extensive parallel run (Refractor, Atomic, Green/Yellow/Purple/Prism/X-Fractor, Black, Orange, Gold Refractors, etc.)."
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Chrome5",
+        "row_count": 4,
+        "preview": [
+          [
+            "Chrome Series 5"
+          ],
+          [
+            "Release: December 2021/January 2022  |  Base checklist: SAME as OS5 tab (same names/numbers, reprinted on chrome stock)"
+          ],
+          [
+            "What's new in this release:"
+          ],
+          [
+            "Base set = OS5's 80 cards reprinted on chrome stock with the same names/numbers as the OS5 tab, plus 20 new cards featuring 10 new characters (art by Brent Engstrom, Joe Simko, Joe McWilliams, Neil Camera, David Gross), numbered continuing from 207-216 rather than an 'AN_' prefix. Also: a 'No Blue-Ink' chase parallel referencing a famous 1986 production error, 22 artist autographs, and the standard Refractor parallel tiers."
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Chrome6",
+        "row_count": 4,
+        "preview": [
+          [
+            "Chrome Series 6"
+          ],
+          [
+            "Release: 2023  |  Base checklist: SAME as OS6 tab (same names/numbers, reprinted on chrome stock)"
+          ],
+          [
+            "What's new in this release:"
+          ],
+          [
+            "Base set = OS6's 88 cards reprinted on chrome stock with the same names/numbers as the OS6 tab. Includes new bonus characters, artist autographs, Color Error chase cards (one per 'A' card), and Sapphire Edition parallels."
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Chrome7",
+        "row_count": 4,
+        "preview": [
+          [
+            "Chrome Series 7"
+          ],
+          [
+            "Release: February 2025  |  Base checklist: SAME as OS7 tab (same names/numbers, reprinted on chrome stock)"
+          ],
+          [
+            "What's new in this release:"
+          ],
+          [
+            "Base set (100 cards) = OS7's names/numbers as the OS7 tab, reimagined with new artwork, plus a 'Where Are They Now?' insert subset updating OS7 characters for today, hobby-exclusive C-Name variations (3rd names), Original 1/1 artist sketch cards, Superfractor parallels (1/1), and rare artist autographs."
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Flashback1",
+        "row_count": 4,
+        "preview": [
+          [
+            "Flashback Series 1"
+          ],
+          [
+            "Release: 2010  |  Base checklist: remixes characters from OS1-OS8 (see those tabs for full names) — NOT a straight 1:1 reprint of a single series"
+          ],
+          [
+            "What's in this release:"
+          ],
+          [
+            "Base set draws characters from Original Series 1 through OS8 (not a straight reprint of one series — a curated remix across the early OS run), printed with the line's first-ever parallel border colors/patterns. Card backs 2a-23b reproduce the 1986 Giant Postcards #1-12 (missing #9 and #12 backs). Two separate checklists exist — one for 'a' cards, one for 'b' cards. Also includes a 'Where Are They Now?' insert subset."
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Flashback2",
+        "row_count": 4,
+        "preview": [
+          [
+            "Flashback Series 2"
+          ],
+          [
+            "Release: 2011  |  Base checklist: remixes characters from OS1-OS9 (see those tabs for full names) — NOT a straight 1:1 reprint of a single series"
+          ],
+          [
+            "What's in this release:"
+          ],
+          [
+            "Base set draws characters from Original Series 1 through OS9, with a smaller checkered border than FB1. Card backs are 'Fakebook' (Facebook-parody) profiles written by artist Joe Simko and his wife June. Known error: cards 14a/14b show Off-The-Wall PAUL and ZACH Plaque artwork but are labeled Sewer SUE / MICHELLE Muck. Cards 33a/33b (Dangling DOLLY / Surreal NEAL) are the only characters to appear in both FB1 and FB2."
+          ]
+        ]
+      },
+      {
+        "sheet_name": "Flashback3",
+        "row_count": 4,
+        "preview": [
+          [
+            "Flashback Series 3"
+          ],
+          [
+            "Release: November 2011  |  Base checklist: remixes characters from OS1-OS15 (see those tabs for full names) — NOT a straight 1:1 reprint of a single series"
+          ],
+          [
+            "What's in this release:"
+          ],
+          [
+            "Base set draws characters from Original Series 1 through OS15 — the widest span of any Flashback set — with noticeably better print quality than FB1/FB2, and the checkerboard border dropped (yellow accents remain). Backs mix 'Fakebook' profiles (stickers 1a-18b) with the remaining 1986 Giant Postcard images (stickers 41a-46b = Postcards #12-15, minus the #14 back). Also includes: 4 'Lost' kids, a 'Where Are They Now?' (WatN) subset, 5 3D cards, 10 Adam-Mania cards, artist sketch cards, and parallels."
+          ]
+        ]
+      }
+    ]
+  }
+]
