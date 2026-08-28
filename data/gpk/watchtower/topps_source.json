@@ -1,0 +1,38 @@
+{
+  "source_id": "SRC-GPK-TOPPS-OFFICIAL",
+  "name": "Topps Official Website",
+  "source_type": "official",
+  "origin": "external",
+  "authority": "authoritative",
+  "scope": [
+    "Garbage Pail Kids",
+    "GPK",
+    "official product information",
+    "official announcements",
+    "official archival information",
+    "new releases and drops"
+  ],
+  "endpoints": [
+    {
+      "type": "website",
+      "url": "https://www.topps.com/",
+      "purpose": "official Topps source"
+    }
+  ],
+  "acquisition": {
+    "method": "manual",
+    "notes": "Initial registration. Automated acquisition will be established only after endpoint behavior and monitoring safeguards are validated."
+  },
+  "monitoring": {
+    "mode": "scheduled",
+    "change_detection": [
+      "content_hash",
+      "last_modified",
+      "structured_comparison",
+      "manual_review"
+    ],
+    "frequency": "to_be_defined",
+    "alert_on_change": true
+  },
+  "status": "active"
+}
