@@ -1,0 +1,4 @@
+project_id = "curiositas"
+
+[functions.identify-card]
+verify_jwt = true

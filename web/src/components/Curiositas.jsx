@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import GpkCollection from "./GpkCollection";
 
 const collections = [
@@ -133,6 +134,10 @@ export default function Curiositas() {
             <span>Curate</span>
             <span>•</span>
             <span>Preserve</span>
+            <span>•</span>
+            <Link to="/cards" style={{ color: "#4b2e83", fontWeight: 650 }}>
+              My Cards
+            </Link>
           </div>
         </div>
       </header>
