@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
-import { supabase } from "../services/supabaseClient";
+import { useAuth } from "../auth/AuthContext";
 import CardDetail from "./CardDetail";
 import CardList from "./CardList";
 import ScanCard from "./ScanCard";
@@ -9,15 +9,8 @@ import { listCards } from "./cardService";
 import "./cards.css";
 
 export default function CardArchive() {
-  const [userId, setUserId] = useState(undefined);
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setUserId(data.session?.user.id ?? null));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) =>
-      setUserId(session?.user.id ?? null)
-    );
-    return () => data.subscription.unsubscribe();
-  }, []);
+  const { user, loading, signOut } = useAuth();
+  const userId = loading ? undefined : user?.id ?? null;
 
   return (
     <div className="ca">
@@ -27,7 +20,7 @@ export default function CardArchive() {
           <nav>
             <NavLink to="/cards" end>My cards</NavLink>
             <NavLink to="/cards/scan">Scan</NavLink>
-            <button className="ca-link" onClick={() => supabase.auth.signOut({ scope: "local" })}>Sign out</button>
+            <button className="ca-link" onClick={signOut}>Sign out</button>
           </nav>
         )}
       </header>

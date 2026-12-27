@@ -1,0 +1,21 @@
+{
+  "snapshot_id": "SNAP-GPK-TOPPS-001",
+  "source_id": "SRC-GPK-TOPPS-OFFICIAL",
+  "snapshot_type": "baseline",
+  "captured_at": "2026-08-28",
+  "capture_method": "manual",
+  "source_status": "active",
+  "integrity": {
+    "content_hash": null,
+    "hash_algorithm": "sha256",
+    "comparison_status": "baseline"
+  },
+  "change_detection": {
+    "previous_snapshot_id": null,
+    "change_detected": false,
+    "detection_method": "none"
+  },
+  "canonical_effect": "none",
+  "review_status": "pending",
+  "notes": "Initial baseline registration for the official Topps source. This snapshot establishes an observation point and does not modify canonical GPK data."
+}

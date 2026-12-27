@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { supabase } from "../services/supabaseClient";
+import { useAuth } from "../auth/AuthContext";
 
 export default function SignIn() {
+  const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -11,7 +12,7 @@ export default function SignIn() {
     event.preventDefault();
     setBusy(true);
     setError("");
-    const { error: problem } = await supabase.auth.signInWithPassword({ email, password });
+    const { error: problem } = await signIn(email, password);
     if (problem) setError(problem.message);
     setBusy(false);
   }

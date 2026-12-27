@@ -1,0 +1,28 @@
+{
+  "schema": "Curiositas Observation",
+  "version": "0.1",
+  "principle": "An observation records evidence found at a source at a specific point in time.",
+  "required_fields": [
+    "observation_id",
+    "source_id",
+    "observed_at",
+    "source_url",
+    "title",
+    "content",
+    "observation_type"
+  ],
+  "observation_types": [
+    "new_release",
+    "product_announcement",
+    "checklist",
+    "card_information",
+    "artist_information",
+    "other"
+  ],
+  "validation_states": [
+    "unreviewed",
+    "accepted",
+    "rejected",
+    "needs_review"
+  ]
+}

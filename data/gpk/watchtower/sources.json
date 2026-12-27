@@ -1,0 +1,59 @@
+{
+  "watchtower": "Curiositas GPK Watchtower",
+  "version": "0.2",
+  "domain": "garbage_pail_kids",
+  "principle": "Observe first. Validate before import.",
+  "sources": [
+    {
+      "source_id": "topps_gpk_official",
+      "name": "Topps Official Website — Garbage Pail Kids",
+      "authority": "authoritative",
+      "source_type": "official",
+      "status": "active",
+      "source_url": "https://www.topps.com/pages/garbage-pail-kids",
+      "observation_targets": [
+        "new_releases",
+        "product_announcements",
+        "checklists",
+        "card_information",
+        "artist_information"
+      ],
+      "origin": "external",
+      "scope": [
+        "Garbage Pail Kids",
+        "GPK",
+        "official product information",
+        "official announcements",
+        "official archival information",
+        "new releases and drops"
+      ],
+      "endpoints": [
+        {
+          "type": "website",
+          "url": "https://www.topps.com/pages/garbage-pail-kids",
+          "purpose": "official Garbage Pail Kids source"
+        },
+        {
+          "type": "website",
+          "url": "https://www.topps.com/",
+          "purpose": "official Topps source"
+        }
+      ],
+      "acquisition": {
+        "method": "manual",
+        "notes": "Initial registration. Automated acquisition will be established only after endpoint behavior and monitoring safeguards are validated."
+      },
+      "monitoring": {
+        "mode": "scheduled",
+        "change_detection": [
+          "content_hash",
+          "last_modified",
+          "structured_comparison",
+          "manual_review"
+        ],
+        "frequency": "to_be_defined",
+        "alert_on_change": true
+      }
+    }
+  ]
+}

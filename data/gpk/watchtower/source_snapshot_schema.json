@@ -1,0 +1,78 @@
+{
+  "schema": "Curiositas Source",
+  "version": "0.2",
+  "principle": "A source is an identifiable origin of information whose authority, scope, acquisition method, and monitoring behavior can be evaluated and preserved over time.",
+  "required_fields": [
+    "source_id",
+    "name",
+    "source_type",
+    "origin",
+    "authority",
+    "scope",
+    "endpoints",
+    "acquisition",
+    "monitoring",
+    "status"
+  ],
+  "source_types": [
+    "official",
+    "primary",
+    "secondary",
+    "explorer",
+    "archive",
+    "database",
+    "dataset",
+    "publication",
+    "other"
+  ],
+  "origins": [
+    "external",
+    "internal"
+  ],
+  "authority_levels": [
+    "authoritative",
+    "high",
+    "moderate",
+    "limited",
+    "unknown"
+  ],
+  "endpoint_types": [
+    "website",
+    "api",
+    "feed",
+    "download",
+    "document",
+    "dataset",
+    "archive",
+    "other"
+  ],
+  "acquisition_methods": [
+    "api",
+    "official_download",
+    "official_feed",
+    "manual",
+    "authorized_connector",
+    "other"
+  ],
+  "monitoring_modes": [
+    "event_driven",
+    "scheduled",
+    "manual",
+    "disabled"
+  ],
+  "change_detection_methods": [
+    "content_hash",
+    "last_modified",
+    "published_at",
+    "version",
+    "structured_comparison",
+    "manual_review",
+    "none"
+  ],
+  "source_statuses": [
+    "active",
+    "paused",
+    "retired",
+    "unavailable"
+  ]
+}
