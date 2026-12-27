@@ -2,6 +2,10 @@ import { useState } from "react";
 import { useAuth } from "./AuthContext";
 import MfaPanel from "./MfaPanel";
 
+// Set to true when Curiositas is ready for other Explorers.
+// Sign-ups must also be turned on in Supabase.
+const SIGN_UPS_OPEN = false;
+
 export default function AuthPanel() {
   const {
     user,
@@ -214,19 +218,21 @@ export default function AuthPanel() {
           </button>
         </form>
 
-        <button
-          type="button"
-          onClick={() => {
-            setMode(mode === "signin" ? "signup" : "signin");
-            setMessage("");
-            setError("");
-          }}
-          style={styles.linkButton}
-        >
-          {mode === "signin"
-            ? "Create a new Explorer identity"
-            : "Already have an Explorer identity? Sign in"}
-        </button>
+        {SIGN_UPS_OPEN && (
+          <button
+            type="button"
+            onClick={() => {
+              setMode(mode === "signin" ? "signup" : "signin");
+              setMessage("");
+              setError("");
+            }}
+            style={styles.linkButton}
+          >
+            {mode === "signin"
+              ? "Create a new Explorer identity"
+              : "Already have an Explorer identity? Sign in"}
+          </button>
+        )}
       </div>
     </div>
   );
@@ -260,6 +266,7 @@ const styles = {
   },
 
   title: {
+    color: "#ffffff",
     margin: "0 0 10px",
     fontSize: "28px",
     fontWeight: 600,

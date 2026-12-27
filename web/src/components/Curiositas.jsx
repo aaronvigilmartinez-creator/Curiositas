@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import GpkCollection from "./GpkCollection";
 import { supabase } from "../services/supabaseClient";
 
@@ -209,6 +210,10 @@ export default function Curiositas() {
           <div style={mottoStyle}>
             Curiositas Supra Omnia
           </div>
+
+          <Link to="/cards" style={myCardsLinkStyle}>
+            My Cards
+          </Link>
         </div>
       </header>
 
@@ -768,6 +773,7 @@ const satelliteStyle = {
 };
 
 const heroTitleStyle = {
+  color: "#ffffff",
   fontSize: "clamp(52px, 9vw, 100px)",
   lineHeight: 0.9,
   letterSpacing: "-0.07em",
@@ -781,6 +787,19 @@ const heroDescriptionStyle = {
   maxWidth: "680px",
   margin: "30px auto 0",
   color: "rgba(255,255,255,0.72)",
+};
+
+const myCardsLinkStyle = {
+  display: "inline-flex",
+  alignItems: "center",
+  minHeight: "44px",
+  marginTop: "28px",
+  padding: "0 22px",
+  borderRadius: "999px",
+  border: "1px solid rgba(255,255,255,0.4)",
+  color: "#ffffff",
+  fontWeight: 600,
+  textDecoration: "none",
 };
 
 const mottoStyle = {
