@@ -30,9 +30,8 @@ If scans fail with "Invalid JWT", turn that setting off. The function checks you
 
 ## 5. Publish the website
 Add these files to the repository and deploy the way you normally do.
-The host must send every address to `index.html`, or refreshing `/cards` will show a "not found" page.
-- Netlify: a file `web/public/_redirects` containing `/* /index.html 200`
-- Vercel: a rewrite from `/(.*)` to `/index.html`
+Refreshing `/cards` needs the host to send every address to `index.html`.
+`web/public/_redirects` does this on Netlify and `web/vercel.json` does it on Vercel (with `web` as the project root).
 
 ## 6. Import your cards
 Go to `/cards`, sign in, choose **Import a card list**, and pick `my-139-cards.csv`.
