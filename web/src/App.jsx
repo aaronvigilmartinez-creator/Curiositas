@@ -1,4 +1,5 @@
 import Curiositas from "./components/Curiositas";
+import UniversePanel from "./components/UniversePanel";
 import AuthPanel from "./auth/AuthPanel";
 import SecurityProbe from "./auth/SecurityProbe";
 import { AuthProvider } from "./auth/AuthContext";
@@ -8,6 +9,7 @@ function AppContent() {
     <>
       <Curiositas />
       <AuthPanel />
+      <UniversePanel />
       <SecurityProbe />
     </>
   );

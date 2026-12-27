@@ -18,6 +18,8 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from observation_validation import validate_observation
+
 
 # ============================================================
 # PATHS
@@ -389,99 +391,8 @@ def create_test_observation(
 # ============================================================
 # OBSERVATION VALIDATION
 # ============================================================
-
-def validate_observation(
-    observation: dict,
-    schema: dict,
-) -> list[str]:
-    """
-    Validate an observation against the Observation schema.
-
-    Returns:
-        Empty list when valid.
-        List of error messages when invalid.
-    """
-
-    errors: list[str] = []
-
-    required_fields = schema.get(
-        "required_fields",
-        [],
-    )
-
-    if not isinstance(
-        required_fields,
-        list,
-    ):
-        errors.append(
-            "Schema 'required_fields' must be a list."
-        )
-
-        return errors
-
-    for field in required_fields:
-
-        if field not in observation:
-
-            errors.append(
-                f"Missing required field: {field}"
-            )
-
-            continue
-
-        value = observation[field]
-
-        if value is None:
-
-            errors.append(
-                f"Required field is null: {field}"
-            )
-
-        elif (
-            isinstance(value, str)
-            and not value.strip()
-        ):
-
-            errors.append(
-                f"Required field is empty: {field}"
-            )
-
-    allowed_types = schema.get(
-        "observation_types",
-        [],
-    )
-
-    observation_type = observation.get(
-        "observation_type"
-    )
-
-    if observation_type not in allowed_types:
-
-        errors.append(
-            "Invalid observation_type: "
-            f"{observation_type!r}. "
-            f"Allowed values: {allowed_types}"
-        )
-
-    allowed_states = schema.get(
-        "validation_states",
-        [],
-    )
-
-    validation_state = observation.get(
-        "validation_state"
-    )
-
-    if validation_state not in allowed_states:
-
-        errors.append(
-            "Invalid validation_state: "
-            f"{validation_state!r}. "
-            f"Allowed values: {allowed_states}"
-        )
-
-    return errors
-
+#
+# Validation is provided by the shared observation_validation module.
 
 def validate_saved_observations() -> bool:
     """

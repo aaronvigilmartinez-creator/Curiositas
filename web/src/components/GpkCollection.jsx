@@ -1,8 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
+import { useAuth } from "../auth/AuthContext";
 import { getGpkCards } from "../services/gpkService";
 import { supabase } from "../services/supabaseClient";
+import {
+  addObjectToMyUniverse,
+  getMyUniverse,
+} from "../services/universeService";
 
 export default function GpkCollection() {
+  const { user } = useAuth();
   const [cards, setCards] = useState([]);
   const [museumContext, setMuseumContext] = useState({
     museum: null,
@@ -14,6 +20,8 @@ export default function GpkCollection() {
   const [loading, setLoading] = useState(true);
   const [contextLoading, setContextLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [universeObjectIds, setUniverseObjectIds] = useState(new Set());
+  const [addingObjectId, setAddingObjectId] = useState(null);
 
   useEffect(() => {
     async function loadCollection() {
@@ -76,10 +84,60 @@ export default function GpkCollection() {
     loadMuseumContext();
   }, []);
 
+  useEffect(() => {
+    async function loadUniverseHoldings() {
+      if (!user) {
+        setUniverseObjectIds(new Set());
+        return;
+      }
+
+      try {
+        const universe = await getMyUniverse();
+        const objectIds = new Set();
+
+        for (const galaxy of universe?.galaxies || []) {
+          for (const holding of galaxy.holdings || []) {
+            if (holding.artifact_id) {
+              objectIds.add(holding.artifact_id);
+            }
+          }
+        }
+
+        setUniverseObjectIds(objectIds);
+      } catch (err) {
+        console.error("Unable to load Universe holdings:", err);
+      }
+    }
+
+    loadUniverseHoldings();
+  }, [user]);
+
+  const handleAddToUniverse = async (artifactId) => {
+    if (!user || addingObjectId) {
+      return;
+    }
+
+    setAddingObjectId(artifactId);
+
+    try {
+      await addObjectToMyUniverse(artifactId);
+      setUniverseObjectIds((current) => {
+        const next = new Set(current);
+        next.add(artifactId);
+        return next;
+      });
+    } catch (err) {
+      console.error("Unable to add Object to Universe:", err);
+      setError(err?.message || "Unable to add Object to your Universe.");
+    } finally {
+      setAddingObjectId(null);
+    }
+  };
+
   const filteredCards = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    if (!query) return cards;
+    if (!query) return [];
 
     return cards.filter((card) =>
       [
@@ -491,6 +549,60 @@ export default function GpkCollection() {
                     "The GPK Canonical Catalog"}
                 </p>
               </div>
+
+              {user && (
+                <div
+                  style={{
+                    marginTop: "20px",
+                    paddingTop: "18px",
+                    borderTop:
+                      "1px solid rgba(80, 70, 100, 0.1)",
+                    display: "flex",
+                    justifyContent: "flex-end",
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleAddToUniverse(card.id)}
+                    disabled={
+                      universeObjectIds.has(card.id) ||
+                      addingObjectId === card.id
+                    }
+                    aria-label={
+                      universeObjectIds.has(card.id)
+                        ? "Object already in My Universe"
+                        : "Add Object to My Universe"
+                    }
+                    title={
+                      universeObjectIds.has(card.id)
+                        ? "Already in My Universe"
+                        : "Add to My Universe"
+                    }
+                    style={{
+                      width: "40px",
+                      height: "40px",
+                      borderRadius: "999px",
+                      border:
+                        "1px solid rgba(80, 70, 100, 0.16)",
+                      background:
+                        universeObjectIds.has(card.id)
+                          ? "rgba(80, 70, 100, 0.08)"
+                          : "#ffffff",
+                      color: "#4f465a",
+                      fontSize: "24px",
+                      lineHeight: 1,
+                      cursor:
+                        universeObjectIds.has(card.id)
+                          ? "default"
+                          : "pointer",
+                      opacity:
+                        addingObjectId === card.id ? 0.55 : 1,
+                    }}
+                  >
+                    {universeObjectIds.has(card.id) ? "✓" : "+"}
+                  </button>
+                </div>
+              )}
             </article>
           ))}
         </div>
