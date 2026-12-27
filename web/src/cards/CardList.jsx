@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { cardsFromCsv } from "./csv";
 import { importCards, photoUrls } from "./cardService";
-import { describe, money } from "./fields";
+import { byPlayerThenYear, describe, money } from "./fields";
 
 const SHOWN = 60;
 const unique = (cards, key) =>
@@ -53,7 +53,7 @@ export default function CardList({ cards, onImported }) {
         c.card_number, c.serial_number, c.storage_location, c.cert_number, c.notes,
       ].filter(Boolean).join(" ").toLowerCase();
       return terms.every((t) => text.includes(t));
-    });
+    }).sort(byPlayerThenYear);
   }, [cards, q, player, setName, year, show]);
 
   const visible = useMemo(() => found.slice(0, limit), [found, limit]);

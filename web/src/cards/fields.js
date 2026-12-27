@@ -81,3 +81,11 @@ export function fillBlanks(card, scan) {
   ];
   return changes;
 }
+
+// Player A to Z, then oldest year first. Cards with no year come last for that player.
+export const byPlayerThenYear = (a, b) =>
+  a.player.localeCompare(b.player, "en", { sensitivity: "base" }) ||
+  (a.release_year || "9999").localeCompare(b.release_year || "9999") ||
+  (a.set_name || "").localeCompare(b.set_name || "") ||
+  (a.card_name || "").localeCompare(b.card_name || "") ||
+  a.id.localeCompare(b.id);
