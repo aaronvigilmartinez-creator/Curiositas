@@ -773,6 +773,7 @@ const satelliteStyle = {
 };
 
 const heroTitleStyle = {
+  color: "#ffffff",
   fontSize: "clamp(52px, 9vw, 100px)",
   lineHeight: 0.9,
   letterSpacing: "-0.07em",

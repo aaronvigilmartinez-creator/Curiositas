@@ -476,6 +476,7 @@ const styles = {
     },
 
     title: {
+        color: "#ffffff",
         margin: "0 0 12px",
         fontSize: "26px",
         fontWeight: 600,

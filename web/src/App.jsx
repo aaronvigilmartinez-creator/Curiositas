@@ -12,7 +12,7 @@ function Home() {
     <>
       <Curiositas />
       <AuthPanel />
-      <SecurityProbe />
+      {import.meta.env.DEV && <SecurityProbe />}
     </>
   );
 }
