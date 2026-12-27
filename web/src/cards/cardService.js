@@ -1,5 +1,5 @@
 import { supabase } from "../services/supabaseClient";
-import { makeThumb } from "./image";
+import { makeThumb, photoForAi } from "./image";
 
 const BUCKET = "card-photos";
 const PAGE = 1000;
@@ -42,13 +42,8 @@ const toBase64 = (blob) =>
     reader.readAsDataURL(blob);
   });
 
-export async function identifyCard({ front, back }) {
-  const { data, error } = await supabase.functions.invoke("identify-card", {
-    body: {
-      front: await toBase64(front),
-      ...(back ? { back: await toBase64(back) } : {}),
-    },
-  });
+async function askScanner(body) {
+  const { data, error } = await supabase.functions.invoke("identify-card", { body });
   if (error) {
     const detail = await error.context?.json?.().catch(() => null);
     throw new Error(
@@ -56,7 +51,21 @@ export async function identifyCard({ front, back }) {
         "The scanner could not be reached. Check that the identify-card function is set up in Supabase."
     );
   }
+  return data;
+}
+
+export async function identifyCard({ front, back }) {
+  const data = await askScanner({
+    front: await toBase64(front),
+    ...(back ? { back: await toBase64(back) } : {}),
+  });
   return data.card;
+}
+
+export async function findCards(groupPhoto) {
+  const { photo, width, height } = await photoForAi(groupPhoto);
+  const data = await askScanner({ mode: "find", photo: await toBase64(photo), width, height });
+  return data.boxes;
 }
 
 async function removePhotos(paths) {

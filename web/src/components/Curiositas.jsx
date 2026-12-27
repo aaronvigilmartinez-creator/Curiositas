@@ -1082,6 +1082,7 @@ const exploreLabelStyle = {
 
 const selectedMuseumHeaderStyle = {
   display: "flex",
+  flexWrap: "wrap",
   alignItems: "flex-end",
   justifyContent: "space-between",
   gap: "30px",

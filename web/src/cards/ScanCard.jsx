@@ -1,6 +1,7 @@
 import { useState } from "react";
 import CardForm from "./CardForm";
 import PhotoPicker from "./PhotoPicker";
+import ScanTabs from "./ScanTabs";
 import { createCard, identifyCard, updateCard } from "./cardService";
 import { describe, fillBlanks } from "./fields";
 import { findMatches } from "./match";
@@ -48,6 +49,7 @@ export default function ScanCard({ cards, onSaved }) {
 
   return (
     <section>
+      <ScanTabs />
       <h1>Scan a card</h1>
       <p className="ca-muted">Fill the frame with one card and avoid glare. The back is optional but gives better results.</p>
       {done && <p role="status" className="ca-done">{done}</p>}

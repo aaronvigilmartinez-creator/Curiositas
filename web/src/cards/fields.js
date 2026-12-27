@@ -75,6 +75,7 @@ export function fillBlanks(card, scan) {
   TEXT.forEach((k) => {
     if (!card[k] && scan[k]) changes[k] = scan[k];
   });
+  if (changes.grade && (card.grading_status ?? "raw") === "raw") changes.grading_status = "graded";
   const unsure = (scan.needs_check ?? []).filter((k) => k in changes);
   changes.needs_check = [
     ...new Set([...(card.needs_check ?? []).filter((k) => !(k in changes)), ...unsure]),
