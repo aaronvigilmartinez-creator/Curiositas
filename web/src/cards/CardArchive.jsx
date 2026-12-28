@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import CardDetail from "./CardDetail";
 import CardList from "./CardList";
+import GroupScan from "./GroupScan";
 import ScanCard from "./ScanCard";
 import SignIn from "./SignIn";
 import { listCards } from "./cardService";
@@ -62,6 +63,7 @@ function Archive() {
     <Routes>
       <Route index element={<CardList cards={cards} onImported={load} />} />
       <Route path="scan" element={<ScanCard cards={cards} onSaved={saved} />} />
+      <Route path="scan/group" element={<GroupScan cards={cards} onSaved={saved} />} />
       <Route path=":id" element={
         <CardDetail cards={cards} onSaved={saved} onDeleted={(id) => setCards((l) => l.filter((c) => c.id !== id))} />
       } />

@@ -40,3 +40,5 @@ Keep that file out of this repository, because the repository is public.
 
 ## 7. Test
 Scan one card, front and back. Choose **Add photos** if it matches a card already listed.
+
+For several cards at once, open **Scan**, then **Group photo**. Finding the cards uses one scan, and reading each card uses one more.
