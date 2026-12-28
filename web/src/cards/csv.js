@@ -1,6 +1,6 @@
 const COLUMNS = [
   "import_key", "player", "team", "category", "release_year", "set_name", "card_name",
-  "card_type", "parallel", "serial_number", "is_rookie", "is_relic", "needs_check", "notes",
+  "card_type", "parallel", "card_number", "version", "serial_number", "is_rookie", "is_relic", "needs_check", "notes",
 ];
 
 export function parseCsv(text) {

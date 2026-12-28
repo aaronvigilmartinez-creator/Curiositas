@@ -1,15 +1,21 @@
 export const CARD_TYPES = ["Base", "Insert", "Parallel", "Relic", "Autograph", "On-demand", "Novelty"];
 
+// Keep in step with CATEGORIES in supabase/functions/identify-card.
+export const CATEGORIES = [
+  "Basketball", "Baseball", "Football", "Soccer", "Golf", "Hockey", "Garbage Pail Kids", "Other",
+];
+
 export const DETAIL_FIELDS = [
+  ["category", "Category"],
   ["player", "Player or subject"],
   ["team", "Team"],
-  ["category", "Category"],
   ["release_year", "Year"],
   ["set_name", "Set"],
   ["card_name", "Card or insert"],
   ["card_type", "Type"],
   ["parallel", "Parallel or finish"],
   ["card_number", "Card number"],
+  ["version", "Version"],
   ["serial_number", "Serial number"],
 ];
 export const FLAGS = [
@@ -17,6 +23,24 @@ export const FLAGS = [
   ["is_autograph", "Autograph"],
   ["is_relic", "Relic"],
 ];
+
+// Names that fit each kind of card. null leaves a field out, unless the card already has something in it.
+const WORDING = {
+  Soccer: { team: "Club or country" },
+  Golf: { team: "Tour or team" },
+  "Garbage Pail Kids": {
+    player: "Character name", team: null, set_name: "Series", card_name: "Card type or theme",
+    version: "Version (A, B or C)", is_rookie: null,
+  },
+};
+export const fitFields = (list, card) =>
+  list.flatMap(([key, label, ...rest]) => {
+    const words = { version: null, ...WORDING[card.category] };
+    if (!(key in words)) return [[key, label, ...rest]];
+    if (words[key]) return [[key, words[key], ...rest]];
+    return card[key] ? [[key, label, ...rest]] : [];
+  });
+
 export const VALUE_FIELDS = [
   ["purchase_price", "What you paid ($)", "money"],
   ["purchase_date", "Date bought", "date"],
@@ -51,6 +75,7 @@ export function toRow(form) {
   if (!form.player.trim()) throw new Error("Add a player or subject before saving.");
   const row = { grading_status: form.grading_status, needs_check: form.needs_check };
   TEXT.forEach((k) => (row[k] = form[k].trim() || null));
+  if (row.version) row.version = row.version.toUpperCase();
   FLAGS.forEach(([k]) => (row[k] = form[k]));
   MONEY.forEach((k) => {
     if (row[k] === null) return;
@@ -67,7 +92,7 @@ export const money = (n) =>
   Number(n).toLocaleString("en-US", { style: "currency", currency: "USD" });
 
 export const describe = (c) =>
-  [c.release_year, c.set_name, c.card_name, c.parallel].filter(Boolean).join(" · ");
+  [c.release_year, c.set_name, c.card_name, c.parallel, c.version && `Version ${c.version}`].filter(Boolean).join(" · ");
 
 // Details the scan found that the saved card does not have yet. Never overwrites.
 export function fillBlanks(card, scan) {

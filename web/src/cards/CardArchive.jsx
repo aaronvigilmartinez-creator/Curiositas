@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import CardDetail from "./CardDetail";
 import CardList from "./CardList";
+import Dashboard from "./Dashboard";
 import GroupScan from "./GroupScan";
 import ScanCard from "./ScanCard";
 import SignIn from "./SignIn";
@@ -20,6 +21,7 @@ export default function CardArchive() {
         {userId && (
           <nav>
             <NavLink to="/cards" end>My cards</NavLink>
+            <NavLink to="/cards/dashboard">Dashboard</NavLink>
             <NavLink to="/cards/scan">Scan</NavLink>
             <button className="ca-link" onClick={signOut}>Sign out</button>
           </nav>
@@ -62,6 +64,7 @@ function Archive() {
   return (
     <Routes>
       <Route index element={<CardList cards={cards} onImported={load} />} />
+      <Route path="dashboard" element={<Dashboard cards={cards} />} />
       <Route path="scan" element={<ScanCard cards={cards} onSaved={saved} />} />
       <Route path="scan/group" element={<GroupScan cards={cards} onSaved={saved} />} />
       <Route path=":id" element={
