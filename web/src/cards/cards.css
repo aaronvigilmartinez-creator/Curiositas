@@ -109,3 +109,11 @@
 .ca-review-form { grid-column: 1 / -1; }
 .ca-check { color: #8a5200; font-size: 14px; }
 .ca .ca-button.ca-primary { position: relative; }
+
+.ca-to { min-width: 0; margin: 0 0 8px; padding: 0; border: 0; }
+.ca-to legend { margin-bottom: 6px; padding: 0; font-weight: 650; }
+.ca-option { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; padding: 10px 12px; border: 1px solid #dcd4e8; border-radius: 10px; background: #fff; cursor: pointer; }
+.ca-option-on { border-color: #4b2e83; background: #f3eefb; }
+.ca .ca-option input { flex: none; width: 20px; min-height: 0; height: 20px; margin: 2px 0 0; padding: 0; accent-color: #4b2e83; }
+.ca-to select { margin-bottom: 6px; }
+.ca-summary { padding: 12px 14px; border-radius: 10px; background: #f3eefb; }

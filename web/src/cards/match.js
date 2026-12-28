@@ -11,23 +11,49 @@ const overlap = (a, b) => {
   return [...x].filter((w) => y.has(w)).length / Math.min(x.size, y.size);
 };
 
+// "2024-25" covers both years, so it fits a card listed as 2024.
+const years = (s) => {
+  const found = String(s ?? "").match(/\d{4}/g) ?? [];
+  const range = String(s ?? "").match(/(\d{2})(\d{2})\s*[-/]\s*(\d{2})(?!\d)/);
+  return range ? [...found, range[1] + range[3]] : found;
+};
+const yearsFit = (a, b) => {
+  const x = years(a);
+  const y = years(b);
+  return !x.length || !y.length || x.some((v) => y.includes(v));
+};
+const sameWords = (a, b) => {
+  const x = words(a);
+  const y = words(b);
+  return x.size === y.size && [...x].every((w) => y.has(w));
+};
+// "Base" says nothing about which card it is, so it is treated as an unknown name.
+const plainName = (s) => !words(s).size || same(s, "Base");
+const SPECIAL = ["Insert", "Relic", "Autograph"];
+
 // Cards already in the archive that may be the one just scanned, best first.
 export function findMatches(scan, cards, limit = 5) {
   if (!scan.player) return [];
   return cards
     .filter((c) => same(c.player, scan.player))
-    .filter((c) => !c.release_year || !scan.release_year || same(c.release_year, scan.release_year))
+    .filter((c) => yearsFit(c.release_year, scan.release_year))
     .filter((c) => !c.serial_number || !scan.serial_number || same(c.serial_number, scan.serial_number))
     .map((card) => {
       const set = overlap(card.set_name, scan.set_name);
       const name = overlap(card.card_name, scan.card_name);
       const parallel = same(card.parallel, scan.parallel) ? 1 : overlap(card.parallel, scan.parallel);
-      return { card, set, name, score: set * 2 + name * 2 + parallel };
+      const exactSet = sameWords(card.set_name, scan.set_name) ? 1 : 0;
+      return { card, set, name, score: set * 2 + exactSet + name * 2 + parallel };
     })
     .filter(({ card, set, name }) => {
       // A detail that is blank on either side is unknown, not different. One real match is still needed.
       const setFits = set >= 0.5 || !card.set_name || !scan.set_name;
-      const nameFits = name >= 0.5 || !card.card_name || !scan.card_name;
+      const unnamed = plainName(card.card_name) || plainName(scan.card_name);
+      const kindFits = !card.card_type || !scan.card_type
+        || SPECIAL.includes(card.card_type) === SPECIAL.includes(scan.card_type);
+      // With no name to go on, the set has to be the same one, not just a similar one.
+      const setClear = sameWords(card.set_name, scan.set_name) || !card.set_name || !scan.set_name;
+      const nameFits = name >= 0.5 || (unnamed && kindFits && setClear);
       return setFits && nameFits && (set >= 0.5 || name >= 0.5);
     })
     .sort((a, b) => b.score - a.score || Boolean(a.card.front_path) - Boolean(b.card.front_path))
@@ -40,22 +66,34 @@ export function findMatches(scan, cards, limit = 5) {
 export function planGroup(items, cards) {
   const taken = new Set(items.map((i) => i.choice).filter(Boolean));
   return items.map((item) => {
-    if (!item.draft) return { choice: "skip", options: [], note: "" };
+    if (!item.draft) return { choice: "skip", options: [], suggested: null, note: "" };
     const matches = findMatches(item.draft, cards, 20);
     const open = matches.filter((c) => !c.front_path || c.id === item.choice);
-    const options = open.filter((c) => c.id === item.choice || !taken.has(c.id));
-    if (item.choice) return { choice: item.choice, options, note: "" };
-    if (options.length > 0) {
-      const [best] = options;
+    const likely = open.filter((c) => c.id === item.choice || !taken.has(c.id));
+    // Every other listed card of this player without a photo can still be picked by hand.
+    const others = cards.filter((c) => same(c.player, item.draft.player)
+      && !likely.includes(c)
+      && (c.id === item.choice || (!c.front_path && !taken.has(c.id))));
+    const options = [...likely, ...others];
+    const suggested = options.find((c) => c.id === item.choice) ?? likely[0] ?? null;
+    if (item.choice) return { choice: item.choice, options, suggested, note: "" };
+    if (likely.length > 0) {
+      const [best] = likely;
       taken.add(best.id);
       const exact = same(best.parallel, item.draft.parallel) && same(best.card_name, item.draft.card_name)
         && overlap(best.set_name, item.draft.set_name) >= 0.5;
-      return { choice: best.id, options, note: exact ? "" : "Please check. Some details are missing or a little different." };
+      return { choice: best.id, options, suggested, note: exact ? "" : "Please check. Some details are missing or a little different." };
     }
     if (matches.length > 0) {
-      return { choice: "skip", options, note: "Your matching cards already have photos. If this is another copy, save it as new." };
+      return { choice: "skip", options, suggested, note: "Your matching cards already have photos. If this is an extra copy, choose the new card option." };
     }
-    if (!item.draft.player) return { choice: "skip", options, note: "The player could not be read. Edit the details to save this card." };
-    return { choice: "new", options, note: "" };
+    if (!item.draft.player) return { choice: "skip", options, suggested, note: "The player could not be read. Edit the details to save this card." };
+    const sameSet = others.some((c) => overlap(c.set_name, item.draft.set_name) >= 0.5);
+    return {
+      choice: "new",
+      options,
+      suggested,
+      note: sameSet ? "You have other cards from this set on your list without photos. This may be one of them." : "",
+    };
   });
 }
