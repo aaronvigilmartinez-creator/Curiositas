@@ -29,6 +29,54 @@ function CardPhoto({ blob, alt }) {
   return <img src={url} alt={alt} />;
 }
 
+const label = (c) => [describe(c), c.serial_number].filter(Boolean).join(" · ") || c.player;
+
+// Asks where one photo should go. "picking" means the full list is open and nothing is chosen yet.
+function Destination({ number, item, plan, disabled, onChange }) {
+  const { choice, options, suggested, note } = plan;
+  const option = (checked, values, text, off = false) => (
+    <label className={checked ? "ca-option ca-option-on" : "ca-option"}>
+      <input type="radio" name={`to-${item.id}`} checked={checked} disabled={disabled || off} onChange={() => onChange(values)} />
+      <span>{text}</span>
+    </label>
+  );
+  const elsewhere = options.filter((c) => c.id !== suggested?.id);
+  return (
+    <fieldset className="ca-to">
+      <legend>Where should photo {number} go?</legend>
+      {suggested && option(
+        !item.picking && choice === suggested.id,
+        { choice: suggested.id, picking: false },
+        <>Add it to this card on my list:<br /><strong>{label(suggested)}</strong></>
+      )}
+      {elsewhere.length > 0 && option(
+        Boolean(item.picking),
+        { choice: "skip", picking: true },
+        suggested ? "Add it to a different card on my list" : "Add it to a card on my list"
+      )}
+      {item.picking && (
+        <select
+          aria-label={`Card on my list for photo ${number}`}
+          value=""
+          disabled={disabled}
+          onChange={(e) => onChange({ choice: e.target.value, picking: false })}
+        >
+          <option value="" disabled>Choose a card</option>
+          {options.map((c) => <option key={c.id} value={c.id}>{label(c)}</option>)}
+        </select>
+      )}
+      {option(
+        !item.picking && choice === "new",
+        { choice: "new", picking: false },
+        "It is not on my list. Add a new card",
+        !item.draft.player
+      )}
+      {option(!item.picking && choice === "skip", { choice: "skip", picking: false }, "Do not save this photo")}
+      {note && !item.picking && <p className="ca-check">{note}</p>}
+    </fieldset>
+  );
+}
+
 export default function GroupScan({ cards, onSaved }) {
   const [photo, setPhoto] = useState(null);
   const [boxes, setBoxes] = useState(null);
@@ -119,6 +167,8 @@ export default function GroupScan({ cards, onSaved }) {
     ? items.map((item, i) => ({ item, choice: plan[i].choice }))
       .filter(({ item, choice }) => item.status === "ready" && choice !== "skip")
     : [];
+  const adding = toSave.filter(({ choice }) => choice === "new").length;
+  const picking = items?.some((i) => i.picking) ?? false;
   const savedBefore = items?.filter((i) => i.status === "saved") ?? [];
 
   async function saveAll() {
@@ -209,7 +259,7 @@ export default function GroupScan({ cards, onSaved }) {
           <p role="status" className="ca-muted">
             {waiting > 0
               ? `Reading ${items.length - waiting + 1} of ${items.length}. Keep this page open.`
-              : "Check where each photo will go, then save. Nothing you already entered is changed."}
+              : "Check where each photo will go, then save. If a card is already on your list, add the photo to it so you do not get a duplicate."}
           </p>
           <ol className="ca-review">
             {items.map((item, i) => (
@@ -232,21 +282,13 @@ export default function GroupScan({ cards, onSaved }) {
                   {item.status === "saved" && <p className="ca-small">Saved</p>}
                   {item.status === "ready" && (
                     <>
-                      <select
-                        aria-label={`What to do with card ${i + 1}`}
-                        value={plan[i].choice}
+                      <Destination
+                        number={i + 1}
+                        item={item}
+                        plan={plan[i]}
                         disabled={busy === "save"}
-                        onChange={(e) => change(item.id, { choice: e.target.value })}
-                      >
-                        {plan[i].options.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            Add photo to: {[describe(c), c.serial_number].filter(Boolean).join(" · ") || c.player}
-                          </option>
-                        ))}
-                        <option value="new" disabled={!item.draft.player}>Save as a new card</option>
-                        <option value="skip">Leave out</option>
-                      </select>
-                      {plan[i].note && <p className="ca-check">{plan[i].note}</p>}
+                        onChange={(values) => change(item.id, values)}
+                      />
                       {item.error && <p className="ca-error">{item.error}</p>}
                       <button className="ca-link" disabled={busy === "save"} onClick={() => setEditing(editing === item.id ? null : item.id)}>
                         {editing === item.id ? "Close details" : "Edit details"}
@@ -266,8 +308,15 @@ export default function GroupScan({ cards, onSaved }) {
               </li>
             ))}
           </ol>
+          {waiting === 0 && toSave.length > 0 && (
+            <p className="ca-summary">
+              {count(toSave.length - adding, "photo")} will go to cards already on your list.{" "}
+              {adding > 0 ? <strong>{count(adding, "new card")} will be added.</strong> : "No new cards will be added."}
+            </p>
+          )}
+          {picking && <p className="ca-check">Choose a card from your list for each photo before saving.</p>}
           <div className="ca-actions">
-            <button className="ca-primary" onClick={saveAll} disabled={Boolean(busy) || waiting > 0 || toSave.length === 0}>
+            <button className="ca-primary" onClick={saveAll} disabled={Boolean(busy) || waiting > 0 || picking || toSave.length === 0}>
               {busy === "save" ? "Saving…" : `Save ${count(toSave.length, "card")}`}
             </button>
             <button className="ca-link" onClick={reset} disabled={Boolean(busy)}>Discard this photo</button>
