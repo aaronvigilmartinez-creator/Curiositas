@@ -42,17 +42,22 @@ const toBase64 = (blob) =>
     reader.readAsDataURL(blob);
   });
 
-async function askScanner(body) {
-  const { data, error } = await supabase.functions.invoke("identify-card", { body });
+async function ask(name, body) {
+  const { data, error } = await supabase.functions.invoke(name, { body });
   if (error) {
     const detail = await error.context?.json?.().catch(() => null);
     throw new Error(
       detail?.error ||
-        "The scanner could not be reached. Check that the identify-card function is set up in Supabase."
+        `This could not be reached. Check that the ${name} function is set up in Supabase.`
     );
   }
   return data;
 }
+
+const askScanner = (body) => ask("identify-card", body);
+
+export const findPriceMatches = (cardId, search) => ask("card-value", { mode: "match", card_id: cardId, search });
+export const getPrices = (ref) => ask("card-value", { mode: "prices", ref });
 
 export async function identifyCard({ front, back }) {
   const data = await askScanner({

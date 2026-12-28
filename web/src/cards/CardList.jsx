@@ -47,6 +47,7 @@ export default function CardList({ cards, onImported }) {
       check: (c) => c.needs_check.length > 0,
       nophoto: (c) => !c.front_path,
       valued: (c) => c.current_value != null,
+      novalue: (c) => c.current_value == null,
     };
     return cards.filter((c) => {
       if (player && c.player !== player) return false;
@@ -144,7 +145,7 @@ export default function CardList({ cards, onImported }) {
         {select("type", "All types", plain("card_type"))}
         {select("show", "All cards", [
           ["rookie", "Rookies"], ["auto", "Autographs"], ["relic", "Relics"], ["serial", "Serial numbered"],
-          ["graded", "Graded or sent"], ["check", "Needs checking"], ["nophoto", "No photo yet"], ["valued", "Has a value"],
+          ["graded", "Graded or sent"], ["check", "Needs checking"], ["nophoto", "No photo yet"], ["valued", "Has a value"], ["novalue", "No value yet"],
         ])}
       </div>
 

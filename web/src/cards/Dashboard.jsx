@@ -109,12 +109,13 @@ export default function Dashboard({ cards }) {
       <section className="ca-panel ca-money">
         <h2>Collection value</h2>
         {worth.valued + worth.costed === 0 ? (
-          <p className="ca-muted">No values yet. Open any card and add what you paid or what it is worth, and your totals will show here.</p>
+          <p className="ca-muted">No values yet. Open any card to look up its value or add what you paid, and your totals will show here.</p>
         ) : (
           <dl className="ca-stats">
             <div>
               <dt>Current value</dt>
               <dd>{worth.valued ? money(worth.value) : "None yet"}</dd>
+              {worth.ranged > 0 && <dd>Range {money(worth.low)} to {money(worth.high)}</dd>}
               <dd className="ca-small">{worth.valued} of {cardCount(mine.length)} valued</dd>
             </div>
             <div>

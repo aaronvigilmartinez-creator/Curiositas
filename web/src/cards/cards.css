@@ -157,3 +157,15 @@
 .ca-categories span { color: #655c72; font-size: 14px; font-variant-numeric: tabular-nums; }
 .ca .ca-categories [aria-pressed="true"] { border-color: #4b2e83; background: #4b2e83; color: #fff; }
 .ca-categories [aria-pressed="true"] span { color: #e6dcf7; }
+
+.ca-value { margin: 20px 0; }
+.ca-value p { margin: 0 0 12px; }
+.ca-value > :last-child { margin-bottom: 0; }
+.ca-big { font-size: 26px; line-height: 1.3; }
+.ca-picks { max-height: 420px; margin: 0 0 14px; padding: 0; overflow-y: auto; list-style: none; }
+.ca .ca-picks button { width: 100%; margin-bottom: 8px; padding: 10px 14px; justify-content: flex-start; text-align: left; font-weight: 400; }
+.ca-search { display: grid; gap: 8px; max-width: 420px; }
+.ca-value details { margin-bottom: 12px; }
+.ca-value summary { padding: 10px 0; color: #4b2e83; cursor: pointer; }
+.ca-value details span { overflow-wrap: anywhere; }
+.ca-value .ca-field { margin-bottom: 14px; }

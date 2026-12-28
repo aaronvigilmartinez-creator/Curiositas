@@ -8,7 +8,12 @@ export function portfolio(cards) {
   const both = valued.filter((c) => has(c.purchase_price));
   const cost = total(both, "purchase_price");
   const gain = Math.round((total(both, "current_value") - cost) * 100) / 100;
+  const ranged = valued.filter((c) => has(c.value_low) && has(c.value_high));
+  const rest = valued.filter((c) => !ranged.includes(c));
   return {
+    low: total(ranged, "value_low") + total(rest, "current_value"),
+    high: total(ranged, "value_high") + total(rest, "current_value"),
+    ranged: ranged.length,
     value: total(valued, "current_value"), valued: valued.length,
     paid: total(costed, "purchase_price"), costed: costed.length,
     gain, compared: both.length, percent: cost > 0 ? (gain / cost) * 100 : null,
