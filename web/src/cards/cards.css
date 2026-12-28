@@ -119,9 +119,8 @@
 .ca-summary { padding: 12px 14px; border-radius: 10px; background: #f3eefb; }
 
 .ca-panel { padding: 18px; border: 1px solid #e4dfea; border-radius: 14px; background: #fff; }
-.ca-dash > .ca-panel, .ca-dash > .ca-split, .ca-dash > .ca-stats, .ca-scope, .ca-toggle { margin-top: 18px; }
+.ca-dash > .ca-panel, .ca-dash > .ca-split, .ca-dash > .ca-stats, .ca-toggle { margin-top: 18px; }
 .ca .ca-panel h2 { margin: 0 0 12px; }
-.ca-scope { display: flex; align-items: center; gap: 10px; max-width: 340px; }
 .ca-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 18px; margin: 0; }
 .ca-stats dt { color: #655c72; font-size: 14px; }
 .ca-stats dd { margin: 0; }
@@ -152,3 +151,9 @@
   .ca header { padding: 6px 20px; }
   .ca nav { gap: 16px; }
 }
+
+.ca-categories { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.ca .ca-categories button { gap: 7px; padding: 0 14px; border-radius: 22px; font-weight: 550; }
+.ca-categories span { color: #655c72; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ca .ca-categories [aria-pressed="true"] { border-color: #4b2e83; background: #4b2e83; color: #fff; }
+.ca-categories [aria-pressed="true"] span { color: #e6dcf7; }

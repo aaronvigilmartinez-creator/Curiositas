@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import CategoryPicker from "./CategoryPicker";
 import { cardsFromCsv } from "./csv";
 import { importCards, photoUrls } from "./cardService";
 import { byPlayerThenYear, describe, money } from "./fields";
@@ -134,9 +135,9 @@ export default function CardList({ cards, onImported }) {
         {costed.length > 0 && ` · ${sum(costed, "purchase_price")} paid (${costed.length} entered)`}
       </p>
 
+      <CategoryPicker cards={cards} value={category} onChange={(v) => set("category", v)} />
       <div className="ca-filters">
         <input type="search" aria-label="Search cards" placeholder="Search player, set, serial, box…" value={q} onChange={(e) => set("q", e.target.value)} />
-        {(category || plain("category").length > 1) && select("category", "All categories", plain("category"))}
         {select("player", "All players", plain("player"))}
         {select("set", "All sets", plain("set_name"))}
         {select("year", "All years", plain("release_year"))}

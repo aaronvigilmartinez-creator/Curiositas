@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { describe, money } from "./fields";
+import CategoryPicker from "./CategoryPicker";
+import { CATEGORIES, describe, money } from "./fields";
 import { breakdown, distinct, mostValuable, portfolio } from "./stats";
 
 const FIRST = 8;
@@ -53,7 +54,7 @@ export default function Dashboard({ cards }) {
   const [byValue, setByValue] = useState(false);
   const categories = breakdown(cards, "category").filter((g) => g.name);
   const asked = params.get("category") ?? "";
-  const category = categories.some((g) => g.name === asked) ? asked : "";
+  const category = CATEGORIES.includes(asked) || categories.some((g) => g.name === asked) ? asked : "";
   const mine = category ? cards.filter((c) => c.category === category) : cards;
 
   if (cards.length === 0) {
@@ -61,6 +62,17 @@ export default function Dashboard({ cards }) {
       <section className="ca-empty">
         <h1>Dashboard</h1>
         <p>Your totals will show here once you add some cards.</p>
+        <Link className="ca-button ca-primary" to="/cards/scan">Scan a card</Link>
+      </section>
+    );
+  }
+
+  if (mine.length === 0) {
+    return (
+      <section className="ca-dash">
+        <h1>Dashboard</h1>
+        <CategoryPicker cards={cards} value={category} onChange={(v) => setParams(v ? { category: v } : {}, { replace: true })} />
+        <p>You have no {category === GPK || category === "Other" ? category : category.toLowerCase()} cards yet.</p>
         <Link className="ca-button ca-primary" to="/cards/scan">Scan a card</Link>
       </section>
     );
@@ -85,15 +97,7 @@ export default function Dashboard({ cards }) {
   return (
     <section className="ca-dash">
       <h1>Dashboard</h1>
-      {categories.length > 1 && (
-        <label className="ca-scope">
-          <span>Show</span>
-          <select value={category} onChange={(e) => setParams(e.target.value ? { category: e.target.value } : {}, { replace: true })}>
-            <option value="">All categories</option>
-            {categories.map((g) => <option key={g.name} value={g.name}>{g.name}</option>)}
-          </select>
-        </label>
-      )}
+      <CategoryPicker cards={cards} value={category} onChange={(v) => setParams(v ? { category: v } : {}, { replace: true })} />
 
       <dl className="ca-stats">
         <div><dt>Cards</dt><dd>{whole(mine.length)}</dd></div>
