@@ -1,9 +1,16 @@
-import { useState } from "react";
+import { useImperativeHandle, useState } from "react";
 import { CARD_TYPES, CATEGORIES, DETAIL_FIELDS, FLAGS, GRADING_FIELDS, VALUE_FIELDS, fitFields, toForm, toRow } from "./fields";
 
-export default function CardForm({ initial, saveLabel, busy, onSave, children }) {
+export default function CardForm({ initial, saveLabel, busy, onSave, children, handle }) {
   const [form, setForm] = useState(() => toForm(initial));
   const [error, setError] = useState("");
+  // Lets the value finder fill in fields without losing other unsaved edits.
+  useImperativeHandle(handle, () => ({
+    fill: (values) => setForm((f) => {
+      const known = toForm(values);
+      return { ...f, ...Object.fromEntries(Object.keys(values).filter((k) => k in f).map((k) => [k, known[k]])) };
+    }),
+  }), []);
 
   const set = (key, value) =>
     setForm((f) => ({
