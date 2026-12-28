@@ -117,3 +117,38 @@
 .ca .ca-option input { flex: none; width: 20px; min-height: 0; height: 20px; margin: 2px 0 0; padding: 0; accent-color: #4b2e83; }
 .ca-to select { margin-bottom: 6px; }
 .ca-summary { padding: 12px 14px; border-radius: 10px; background: #f3eefb; }
+
+.ca-panel { padding: 18px; border: 1px solid #e4dfea; border-radius: 14px; background: #fff; }
+.ca-dash > .ca-panel, .ca-dash > .ca-split, .ca-dash > .ca-stats, .ca-scope, .ca-toggle { margin-top: 18px; }
+.ca .ca-panel h2 { margin: 0 0 12px; }
+.ca-scope { display: flex; align-items: center; gap: 10px; max-width: 340px; }
+.ca-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 18px; margin: 0; }
+.ca-stats dt { color: #655c72; font-size: 14px; }
+.ca-stats dd { margin: 0; }
+.ca-stats dt + dd { font-size: 28px; line-height: 1.25; font-weight: 700; }
+.ca-money .ca-stats { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.ca-up { color: #17693a; }
+.ca-down { color: #a3202f; }
+.ca-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); align-items: start; gap: 18px; }
+.ca-bars, .ca-special, .ca-top { margin: 0; padding: 0; list-style: none; }
+.ca-bars li > * { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 8px 0; color: inherit; text-decoration: none; }
+.ca-bars a:hover .ca-bar-name { text-decoration: underline; }
+.ca-bars a:hover .ca-bar { background: #4b2e83; }
+.ca-bar-name { overflow-wrap: anywhere; }
+.ca-bar-number { font-weight: 650; font-variant-numeric: tabular-nums; }
+.ca-bar-track { display: block; grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #f0ecf5; }
+.ca-bar { display: block; min-width: 3px; height: 100%; border-radius: 0 4px 4px 0; background: #7352b3; }
+.ca-bar-blank { background: #a79db5; }
+.ca .ca-panel > .ca-link { min-height: 44px; }
+.ca-progress p { display: flex; justify-content: space-between; margin: 0 0 6px; }
+.ca-progress a { display: inline-block; padding: 10px 0; color: #4b2e83; }
+.ca-special li, .ca-top a { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; }
+.ca-special li + li, .ca-top li + li { border-top: 1px solid #ece7f2; }
+.ca-special a { color: #4b2e83; }
+.ca-top a { color: inherit; text-decoration: none; }
+.ca-toggle { display: flex; gap: 8px; }
+.ca .ca-toggle [aria-pressed="true"] { border-color: #4b2e83; background: #4b2e83; color: #fff; }
+@media (max-width: 480px) {
+  .ca header { padding: 6px 20px; }
+  .ca nav { gap: 16px; }
+}

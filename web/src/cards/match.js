@@ -36,6 +36,8 @@ export function findMatches(scan, cards, limit = 5) {
   if (!scan.player) return [];
   return cards
     .filter((c) => same(c.player, scan.player))
+    .filter((c) => !c.category || !scan.category || same(c.category, scan.category))
+    .filter((c) => !c.version || !scan.version || same(c.version, scan.version))
     .filter((c) => yearsFit(c.release_year, scan.release_year))
     .filter((c) => !c.serial_number || !scan.serial_number || same(c.serial_number, scan.serial_number))
     .map((card) => {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CARD_TYPES, DETAIL_FIELDS, FLAGS, GRADING_FIELDS, VALUE_FIELDS, toForm, toRow } from "./fields";
+import { CARD_TYPES, CATEGORIES, DETAIL_FIELDS, FLAGS, GRADING_FIELDS, VALUE_FIELDS, fitFields, toForm, toRow } from "./fields";
 
 export default function CardForm({ initial, saveLabel, busy, onSave, children }) {
   const [form, setForm] = useState(() => toForm(initial));
@@ -27,13 +27,15 @@ export default function CardForm({ initial, saveLabel, busy, onSave, children })
   const input = ([key, label, kind]) => {
     const flagged = form.needs_check.includes(key);
     const id = `card-${key}`;
+    const choices = { card_type: CARD_TYPES, category: CATEGORIES }[key];
     return (
       <div key={key} className={flagged ? "ca-field ca-flagged" : "ca-field"}>
         <label htmlFor={id}>{label}</label>
-        {key === "card_type" ? (
+        {choices ? (
           <select id={id} value={form[key]} onChange={(e) => set(key, e.target.value)}>
             <option value="">Not set</option>
-            {CARD_TYPES.map((t) => <option key={t}>{t}</option>)}
+            {form[key] && !choices.includes(form[key]) && <option>{form[key]}</option>}
+            {choices.map((t) => <option key={t}>{t}</option>)}
           </select>
         ) : (
           <input
@@ -57,9 +59,9 @@ export default function CardForm({ initial, saveLabel, busy, onSave, children })
     <form onSubmit={submit} className="ca-form">
       {children}
       <h2>Card details</h2>
-      <div className="ca-grid">{DETAIL_FIELDS.map(input)}</div>
+      <div className="ca-grid">{fitFields(DETAIL_FIELDS, form).map(input)}</div>
       <div className="ca-checks">
-        {FLAGS.map(([key, label]) => (
+        {fitFields(FLAGS, form).map(([key, label]) => (
           <label key={key}>
             <input type="checkbox" checked={form[key]} onChange={(e) => set(key, e.target.checked)} />
             {label}
