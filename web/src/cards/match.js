@@ -30,6 +30,11 @@ const sameWords = (a, b) => {
 // "Base" says nothing about which card it is, so it is treated as an unknown name.
 const plainName = (s) => !words(s).size || same(s, "Base");
 const SPECIAL = ["Insert", "Relic", "Autograph"];
+const GPK = "Garbage Pail Kids";
+// "Garbage Pail Kids" in a series name fits every series, so only the rest of the name counts.
+const setWords = (card, category) =>
+  category === GPK ? [...words(card.set_name)].filter((w) => !words(GPK).has(w)).join(" ") : card.set_name;
+const numbersDiffer = (a, b) => Boolean(a.card_number && b.card_number && !same(a.card_number, b.card_number));
 
 // Cards already in the archive that may be the one just scanned, best first.
 export function findMatches(scan, cards, limit = 5, photo = "front_path") {
@@ -45,15 +50,22 @@ export function findMatches(scan, cards, limit = 5, photo = "front_path") {
       || scan.needs_check?.includes("card_number") || same(c.card_number, scan.card_number))
     .filter((c) => !c.serial_number || !scan.serial_number || same(c.serial_number, scan.serial_number))
     .map((card) => {
-      const set = overlap(card.set_name, scan.set_name);
+      const category = card.category || scan.category;
+      const cardSet = setWords(card, category);
+      const scanSet = setWords(scan, category);
+      const set = overlap(cardSet, scanSet);
       const name = overlap(card.card_name, scan.card_name);
       const parallel = same(card.parallel, scan.parallel) ? 1 : overlap(card.parallel, scan.parallel);
       const exactNumber = card.card_number && scan.card_number && same(card.card_number, scan.card_number) ? 3 : 0;
       const exactYear = card.release_year && same(card.release_year, scan.release_year) ? 1 : 0;
       const exactSet = sameWords(card.set_name, scan.set_name) ? 1 : 0;
-      return { card, set, name, score: set * 2 + exactSet + name * 2 + parallel + exactNumber + exactYear };
+      // Cards added from a purchase may only say who is on them until they are photographed.
+      const onlyPlayer = !card.set_name && !card.card_name && !card[photo];
+      const sameCharacter = category === GPK && (exactNumber > 0 || set >= 0.5 || !cardSet || !scanSet);
+      return { card, set, name, enough: onlyPlayer || sameCharacter, score: set * 2 + exactSet + name * 2 + parallel + exactNumber + exactYear };
     })
-    .filter(({ card, set, name }) => {
+    .filter(({ card, set, name, enough }) => {
+      if (enough) return true;
       // A detail that is blank on either side is unknown, not different. One real match is still needed.
       const setFits = set >= 0.5 || !card.set_name || !scan.set_name;
       const unnamed = plainName(card.card_name) || plainName(scan.card_name);
@@ -89,7 +101,8 @@ export function planGroup(items, cards, photo = "front_path") {
       const [best] = likely;
       taken.add(best.id);
       const exact = same(best.parallel, item.draft.parallel) && same(best.card_name, item.draft.card_name)
-        && overlap(best.set_name, item.draft.set_name) >= 0.5;
+        && overlap(best.set_name, item.draft.set_name) >= 0.5 && !numbersDiffer(best, item.draft)
+        && (best.category !== GPK || sameWords(best.set_name, item.draft.set_name));
       return { choice: best.id, options, suggested, note: exact ? "" : "Please check. Some details are missing or a little different." };
     }
     if (matches.length > 0) {
