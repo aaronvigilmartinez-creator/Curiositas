@@ -179,7 +179,9 @@ export default function SiteStatus() {
     ["tables", exposed.length ? "bad" : "good", exposed.length ? "Some data has no access rules" : "All data has access rules", exposed.length ? exposed.join(", ") : null],
     ["signups", open === undefined || open === null ? "warn" : open ? "warn" : "good", open === false ? "New sign-ups are off" : open ? "Anyone can create an account" : "Sign-up setting could not be checked", open ? "Turn off new sign-ups in Supabase until you are ready for other people." : null],
     ["accounts", report.accounts === 1 ? "good" : "warn", report.accounts === 1 ? "Yours is the only account" : `${plural(report.accounts, "account")} on this site`, null],
-    ["codes", "warn", report.two_step ? "Authenticator set up, but not required" : "No authenticator app set up", "Your password alone can open your cards."],
+    report.two_step && report.code_required
+      ? ["codes", "good", "Your cards need your authenticator code", null]
+      : ["codes", "warn", report.two_step ? "Authenticator set up, but not required" : "No authenticator app set up", "Your password alone can open your cards."],
   ];
   const worst = down.length || security.some(([, s]) => s === "bad") ? "bad" : report.errors.length || security.some(([, s]) => s === "warn") ? "warn" : "good";
   const usage = [["Photos", report.photo_bytes, LIMITS.photos], ["Database", report.database_bytes, LIMITS.database]];

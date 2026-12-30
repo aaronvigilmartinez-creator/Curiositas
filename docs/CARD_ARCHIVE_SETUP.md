@@ -42,3 +42,17 @@ Keep that file out of this repository, because the repository is public.
 Scan one card, front and back. Choose **Add photos** if it matches a card already listed.
 
 For several cards at once, open **Scan**, then **Group photo**. Finding the cards uses one scan, and reading each card uses one more.
+
+## Your authenticator code
+
+My Cards asks for a 6-digit code after your password. If you lose your authenticator:
+
+1. Sign in to Supabase, open your project, and go to **SQL Editor**.
+2. Run this, with your Curiositas email in place of the example:
+
+```sql
+delete from auth.mfa_factors
+where user_id = (select id from auth.users where email = 'you@example.com');
+```
+
+3. Sign in to Curiositas with your password, then set up a new authenticator at the bottom of the home page.
