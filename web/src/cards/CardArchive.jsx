@@ -3,23 +3,45 @@ import { Link, NavLink, Route, Routes } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import CardDetail from "./CardDetail";
 import CardList from "./CardList";
+import CodeStep from "./CodeStep";
 import Dashboard from "./Dashboard";
 import GroupScan from "./GroupScan";
 import ScanCard from "./ScanCard";
 import SignIn from "./SignIn";
 import SiteStatus from "./SiteStatus";
+import { supabase } from "../services/supabaseClient";
 import { listCards } from "./cardService";
 import "./cards.css";
+
+async function stepNeeded() {
+  try {
+    const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (error) throw error;
+    return data.nextLevel === "aal2" && data.currentLevel !== "aal2" ? "code" : "open";
+  } catch (e) {
+    console.error(e);
+    return "failed";
+  }
+}
 
 export default function CardArchive() {
   const { user, loading, signOut, isOwner } = useAuth();
   const userId = loading ? undefined : user?.id ?? null;
+  // "open" once this sign-in has passed every step the account needs. The database checks this too.
+  const [access, setAccess] = useState(null);
+
+  const checkAccess = useCallback(
+    () => stepNeeded().then((state) => setAccess({ userId, state })),
+    [userId]
+  );
+  useEffect(() => { if (userId) checkAccess(); }, [userId, checkAccess]);
+  const step = access?.userId === userId ? access.state : null;
 
   return (
     <div className="ca">
       <header>
         <Link to="/" className="ca-brand">Curiositas</Link>
-        {userId && (
+        {userId && step === "open" && (
           <nav>
             <NavLink to="/cards" end>My cards</NavLink>
             <NavLink to="/cards/dashboard">Dashboard</NavLink>
@@ -32,7 +54,12 @@ export default function CardArchive() {
       <main>
         {userId === undefined && <p>Loading…</p>}
         {userId === null && <SignIn />}
-        {userId && <Archive key={userId} />}
+        {userId && step === null && <p>Loading…</p>}
+        {userId && step === "failed" && (
+          <div role="alert"><p>Your sign-in could not be checked.</p><button onClick={checkAccess}>Try again</button></div>
+        )}
+        {userId && step === "code" && <CodeStep onDone={checkAccess} />}
+        {userId && step === "open" && <Archive key={userId} />}
       </main>
     </div>
   );
