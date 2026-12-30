@@ -101,11 +101,51 @@ export function fillBlanks(card, scan) {
     if (!card[k] && scan[k]) changes[k] = scan[k];
   });
   if (changes.grade && (card.grading_status ?? "raw") === "raw") changes.grading_status = "graded";
-  const unsure = (scan.needs_check ?? []).filter((k) => k in changes);
-  changes.needs_check = [
-    ...new Set([...(card.needs_check ?? []).filter((k) => !(k in changes)), ...unsure]),
-  ];
+  const doubted = scan.needs_check ?? [];
+  // A detail you were asked to check is settled once a clear scan reads the same thing.
+  const agreed = (k) => Boolean(scan[k]) && alike(card[k], scan[k]) && !doubted.includes(k);
+  changes.needs_check = [...new Set([
+    ...(card.needs_check ?? []).filter((k) => !(k in changes) && !agreed(k)),
+    ...doubted.filter((k) => k in changes),
+  ])];
   return changes;
+}
+
+export const alike = (a, b) => {
+  const simple = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return simple(a) === simple(b);
+};
+
+// What a new scan of a listed card says differently, for you to accept or leave.
+export function compareScan(card, scan) {
+  const flagged = card.needs_check ?? [];
+  const doubted = scan.needs_check ?? [];
+  const found = [];
+  [...fitFields(DETAIL_FIELDS, { ...card, category: scan.category || card.category }), ...GRADING_FIELDS].forEach(([key, label]) => {
+    const now = String(card[key] ?? "").trim();
+    const read = String(scan[key] ?? "").trim();
+    if (!read || alike(now, read)) return;
+    const unsure = doubted.includes(key);
+    // Blank or doubtful details are ticked for you. Anything you may have typed yourself is not.
+    found.push({ key, label, now, read, unsure, use: !now || (flagged.includes(key) && !unsure) });
+  });
+  FLAGS.forEach(([key, label]) => {
+    if (scan[key] && !card[key]) found.push({ key, label, now: "No", read: "Yes", unsure: false, use: true });
+  });
+  const settled = flagged.filter((k) => scan[k] && alike(card[k], scan[k]) && !doubted.includes(k));
+  return { found, settled };
+}
+
+export function applyScan(card, scan, { found, settled }, chosen) {
+  const used = found.filter((f) => chosen.has(f.key));
+  const values = Object.fromEntries(used.map((f) => [f.key, scan[f.key]]));
+  if (values.grade && (card.grading_status || "raw") === "raw") values.grading_status = "graded";
+  const done = new Set([...settled, ...used.map((f) => f.key)]);
+  values.needs_check = [...new Set([
+    ...(card.needs_check ?? []).filter((k) => !done.has(k)),
+    ...used.filter((f) => f.unsure).map((f) => f.key),
+  ])];
+  return values;
 }
 
 // Player A to Z, then oldest year first. Cards with no year come last for that player.

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import BackReader from "./BackReader";
 import CardForm from "./CardForm";
 import PhotoPicker from "./PhotoPicker";
 import ValueFinder from "./ValueFinder";
 import { deleteCard, photoUrls, updateCard } from "./cardService";
-import { describe } from "./fields";
+import { describe, toRow } from "./fields";
 
 // If these change, an earlier price match may be for a different card.
 const IDENTITY = ["player", "category", "release_year", "set_name", "card_name", "card_number", "version"];
@@ -51,6 +52,12 @@ function Detail({ card, onSaved, onDeleted }) {
     form.current?.fill(values);
   }
 
+  async function saveScan(values) {
+    const row = toRow({ ...form.current.read(), ...values });
+    await save(row);
+    form.current?.fill(row);
+  }
+
   async function remove() {
     setBusy(true);
     try {
@@ -74,6 +81,7 @@ function Detail({ card, onSaved, onDeleted }) {
         <PhotoPicker label="Front" photo={photos.front} currentUrl={urls[front]} onPhoto={(p) => setPhotos((x) => ({ ...x, front: p }))} />
         <PhotoPicker label="Back" photo={photos.back} currentUrl={urls[back]} onPhoto={(p) => setPhotos((x) => ({ ...x, back: p }))} />
       </div>
+      <BackReader card={card} photos={photos} readForm={() => form.current.read()} onUse={saveScan} />
       <ValueFinder key={IDENTITY.map((k) => card[k]).join("|")} card={card} onUse={saveEstimate} />
       <CardForm handle={form} initial={card} saveLabel="Save changes" busy={busy} onSave={save} />
       {message && <p role="status">{message}</p>}

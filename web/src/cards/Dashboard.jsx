@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import CategoryPicker from "./CategoryPicker";
+import QuickSearch from "./QuickSearch";
 import { CATEGORIES, describe, money } from "./fields";
 import { breakdown, distinct, mostValuable, portfolio } from "./stats";
 
@@ -52,6 +53,12 @@ function Progress({ label, done, of, to, action }) {
 export default function Dashboard({ cards }) {
   const [params, setParams] = useSearchParams();
   const [byValue, setByValue] = useState(false);
+  const setParam = (key, value) => setParams((p) => {
+    const next = new URLSearchParams(p);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    return next;
+  }, { replace: true });
   const categories = breakdown(cards, "category").filter((g) => g.name);
   const asked = params.get("category") ?? "";
   const category = CATEGORIES.includes(asked) || categories.some((g) => g.name === asked) ? asked : "";
@@ -67,11 +74,14 @@ export default function Dashboard({ cards }) {
     );
   }
 
+  const search = <QuickSearch cards={cards} value={params.get("q") ?? ""} onChange={(v) => setParam("q", v)} />;
+
   if (mine.length === 0) {
     return (
       <section className="ca-dash">
         <h1>Dashboard</h1>
-        <CategoryPicker cards={cards} value={category} onChange={(v) => setParams(v ? { category: v } : {}, { replace: true })} />
+        {search}
+        <CategoryPicker cards={cards} value={category} onChange={(v) => setParam("category", v)} />
         <p>You have no {category === GPK || category === "Other" ? category : category.toLowerCase()} cards yet.</p>
         <Link className="ca-button ca-primary" to="/cards/scan">Scan a card</Link>
       </section>
@@ -97,7 +107,8 @@ export default function Dashboard({ cards }) {
   return (
     <section className="ca-dash">
       <h1>Dashboard</h1>
-      <CategoryPicker cards={cards} value={category} onChange={(v) => setParams(v ? { category: v } : {}, { replace: true })} />
+      {search}
+      <CategoryPicker cards={cards} value={category} onChange={(v) => setParam("category", v)} />
 
       <dl className="ca-stats">
         <div><dt>Cards</dt><dd>{whole(mine.length)}</dd></div>
@@ -148,6 +159,8 @@ export default function Dashboard({ cards }) {
         <div className="ca-split">
           <Progress label="Photographed" done={mine.filter((c) => c.front_path).length} of={mine.length}
             to={to("show", "nophoto")} action={(n) => `See the ${n} without photos`} />
+          <Progress label="Backs photographed" done={mine.filter((c) => c.back_path).length} of={mine.length}
+            to={to("show", "noback")} action={(n) => `See the ${n} without backs`} />
           <Progress label="Details confirmed" done={mine.filter((c) => c.needs_check.length === 0).length} of={mine.length}
             to={to("show", "check")} action={(n) => `See the ${n} to check`} />
         </div>

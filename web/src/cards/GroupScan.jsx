@@ -78,6 +78,7 @@ function Destination({ number, item, plan, disabled, onChange }) {
 }
 
 export default function GroupScan({ cards, onSaved }) {
+  const [side, setSide] = useState("front");
   const [photo, setPhoto] = useState(null);
   const [boxes, setBoxes] = useState(null);
   const [items, setItems] = useState(null);
@@ -162,7 +163,7 @@ export default function GroupScan({ cards, onSaved }) {
     }
   }
 
-  const plan = items ? planGroup(items, cards) : [];
+  const plan = items ? planGroup(items, cards, `${side}_path`) : [];
   const toSave = items
     ? items.map((item, i) => ({ item, choice: plan[i].choice }))
       .filter(({ item, choice }) => item.status === "ready" && choice !== "skip")
@@ -183,8 +184,8 @@ export default function GroupScan({ cards, onSaved }) {
       try {
         const listed = cards.find((c) => c.id === choice);
         const saved = listed
-          ? await updateCard(listed, fillBlanks(listed, item.draft), { front: item.front })
-          : await createCard(toRow(toForm(item.draft)), { front: item.front });
+          ? await updateCard(listed, fillBlanks(listed, item.draft), { [side]: item.front })
+          : await createCard(toRow(toForm(item.draft)), { [side]: item.front });
         onSaved(saved);
         change(item.id, { status: "saved", error: "" });
         results.push(choice);
@@ -203,7 +204,7 @@ export default function GroupScan({ cards, onSaved }) {
     const left = items.length - results.length;
     reset();
     setDone([
-      `Photos added to ${count(results.length - added, "listed card")}`,
+      `${side === "front" ? "Photos" : "Backs"} added to ${count(results.length - added, "listed card")}`,
       `${count(added, "new card")} saved`,
       left ? `${left} left out` : "",
     ].filter(Boolean).join(", ") + ".");
@@ -216,9 +217,18 @@ export default function GroupScan({ cards, onSaved }) {
       <ScanTabs />
       <h1>Scan a group photo</h1>
       {!items && (
-        <p className="ca-muted">
-          Lay the cards flat with a small gap between them. Up to about 10 works best. Each card gets its own photo, and you can add backs later.
-        </p>
+        <>
+          <div className="ca-toggle" role="group" aria-label="Which side is in the photo">
+            {[["front", "Fronts"], ["back", "Backs"]].map(([value, name]) => (
+              <button key={value} type="button" aria-pressed={side === value} disabled={Boolean(busy)} onClick={() => { setSide(value); setDone(""); }}>{name}</button>
+            ))}
+          </div>
+          <p className="ca-muted">
+            {side === "front"
+              ? "Lay the cards flat with a small gap between them. Up to about 10 works best."
+              : "Lay the cards face down with a small gap between them. Each back is matched to a card on your list, and missing details such as the card number are filled in."}
+          </p>
+        </>
       )}
       {done && <p role="status" className="ca-done">{done}</p>}
       {error && <p role="alert" className="ca-error">{error}</p>}

@@ -1,9 +1,10 @@
-import { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Curiositas from "./components/Curiositas";
 import AuthPanel from "./auth/AuthPanel";
 import SecurityProbe from "./auth/SecurityProbe";
 import { AuthProvider } from "./auth/AuthContext";
+import { recordVisit } from "./services/siteService";
 
 const CardArchive = lazy(() => import("./cards/CardArchive"));
 
@@ -18,6 +19,9 @@ function Home() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  useEffect(() => recordVisit(pathname), [pathname]);
+
   return (
     <AuthProvider>
       <Routes>

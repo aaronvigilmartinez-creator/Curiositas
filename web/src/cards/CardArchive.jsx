@@ -7,11 +7,12 @@ import Dashboard from "./Dashboard";
 import GroupScan from "./GroupScan";
 import ScanCard from "./ScanCard";
 import SignIn from "./SignIn";
+import SiteStatus from "./SiteStatus";
 import { listCards } from "./cardService";
 import "./cards.css";
 
 export default function CardArchive() {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, signOut, isOwner } = useAuth();
   const userId = loading ? undefined : user?.id ?? null;
 
   return (
@@ -23,6 +24,7 @@ export default function CardArchive() {
             <NavLink to="/cards" end>My cards</NavLink>
             <NavLink to="/cards/dashboard">Dashboard</NavLink>
             <NavLink to="/cards/scan">Scan</NavLink>
+            {isOwner && <NavLink to="/cards/site">Site</NavLink>}
             <button className="ca-link" onClick={signOut}>Sign out</button>
           </nav>
         )}
@@ -65,6 +67,7 @@ function Archive() {
     <Routes>
       <Route index element={<CardList cards={cards} onImported={load} />} />
       <Route path="dashboard" element={<Dashboard cards={cards} />} />
+      <Route path="site" element={<SiteStatus />} />
       <Route path="scan" element={<ScanCard cards={cards} onSaved={saved} />} />
       <Route path="scan/group" element={<GroupScan cards={cards} onSaved={saved} />} />
       <Route path=":id" element={
