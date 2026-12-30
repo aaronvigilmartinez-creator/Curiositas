@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import GpkCollection from "./GpkCollection";
+import { useAuth } from "../auth/AuthContext";
+import { recordUse, reportError } from "../services/siteService";
 import { supabase } from "../services/supabaseClient";
 
 async function fetchAllArtifactGalleryRows() {
@@ -39,6 +41,7 @@ async function fetchAllArtifactGalleryRows() {
 }
 
 export default function Curiositas() {
+  const { isOwner } = useAuth();
   const [museums, setMuseums] = useState([]);
   const [galleries, setGalleries] = useState([]);
   const [exhibits, setExhibits] = useState([]);
@@ -141,6 +144,7 @@ export default function Curiositas() {
           "Curiositas Universe load failed:",
           err
         );
+        reportError(`Museums did not load: ${err.message}`);
 
         setError(
           err.message ||
@@ -214,6 +218,11 @@ export default function Curiositas() {
           <Link to="/cards" style={myCardsLinkStyle}>
             My Cards
           </Link>
+          {isOwner && (
+            <Link to="/cards/site" style={{ ...myCardsLinkStyle, marginLeft: "12px" }}>
+              Site
+            </Link>
+          )}
         </div>
       </header>
 
@@ -349,7 +358,10 @@ export default function Curiositas() {
               return (
                 <button
                   key={museum.id}
-                  onClick={() => setSelectedMuseum(museum)}
+                  onClick={() => {
+                    setSelectedMuseum(museum);
+                    recordUse(`museum/${museum.slug}`);
+                  }}
                   style={{
                     ...museumCardStyle,
                     ...(isSelected

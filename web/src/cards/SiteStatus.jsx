@@ -11,6 +11,11 @@ const plural = (n, word) => `${whole(n)} ${word}${n === 1 ? "" : "s"}`;
 
 const PAGES = { "/": "Home page", "/cards": "My cards sign-in", "/other": "Other pages" };
 const pageName = (path) => PAGES[path] ?? path;
+const openedName = (path) => {
+  if (path === "/in/gpk-search") return "Searched the GPK catalog";
+  const words = path.split("/").at(-1).split("-").map((w) => w[0]?.toUpperCase() + w.slice(1)).join(" ");
+  return `Opened ${words}`;
+};
 
 function device(agent) {
   const system = [[/iPhone/, "iPhone"], [/iPad/, "iPad"], [/Android/, "Android"], [/Macintosh/, "Mac"], [/Windows/, "Windows"], [/CrOS/, "Chromebook"], [/Linux/, "Linux"]]
@@ -26,6 +31,74 @@ function Check({ state, title, children }) {
       <span className={`ca-badge ca-badge-${state}`}>{word}</span>
       <span><strong>{title}</strong>{children && <><br />{children}</>}</span>
     </li>
+  );
+}
+
+function Filled({ label, done, of }) {
+  return (
+    <div className="ca-progress">
+      <p><strong>{label}</strong> <span>{whole(done)} of {whole(of)}</span></p>
+      <span className="ca-bar-track" aria-hidden="true">{done > 0 && <span className="ca-bar" style={{ width: `${(done / of) * 100}%` }} />}</span>
+    </div>
+  );
+}
+
+function Observatory({ report }) {
+  const { observatory: o, museums, gpk, gpk_series: series } = report;
+  const most = Math.max(1, ...series.map((s) => s.count));
+  return (
+    <>
+      <section className="ca-panel">
+        <h2>Observatory</h2>
+        <dl className="ca-stats">
+          {[["Objects", o.objects], ["Museums", o.museums], ["Galleries", o.galleries], ["Exhibits", o.exhibits], ["Universes", o.universes], ["Galaxies", o.galaxies]]
+            .map(([name, n]) => <div key={name}><dt>{name}</dt><dd>{whole(n)}</dd></div>)}
+        </dl>
+      </section>
+      <section className="ca-panel">
+        <h2>Museums</h2>
+        <ul className="ca-special">
+          {museums.map((m) => (
+            <li key={m.name}>
+              <span>
+                <strong>{m.name}</strong><br />
+                <span className="ca-small">
+                  {m.galleries === 1 ? "1 gallery" : `${m.galleries} galleries`}{m.empty_galleries > 0 && ` (${m.empty_galleries} empty)`}, {plural(m.exhibits, "exhibit")}
+                </span>
+              </span>
+              <span className="ca-bar-number">{plural(m.objects, "object")}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      {gpk.total > 0 && (
+        <section className="ca-panel">
+          <h2>Garbage Pail Kids catalog</h2>
+          <dl className="ca-stats">
+            <div><dt>Cards cataloged</dt><dd>{whole(gpk.total)}</dd></div>
+            <div><dt>Series</dt><dd>{whole(series.length)}</dd></div>
+            <div><dt>Marked uncertain</dt><dd>{whole(gpk.uncertain)}</dd></div>
+          </dl>
+          <div className="ca-split ca-filled">
+            <Filled label="Marked as owned" done={gpk.owned} of={gpk.total} />
+            <Filled label="Artist filled in" done={gpk.artist} of={gpk.total} />
+            <Filled label="Has a picture" done={gpk.images} of={gpk.total} />
+          </div>
+          <p className="ca-small">Catalog last changed {when(gpk.updated)}.</p>
+          <details>
+            <summary>See cards in each series</summary>
+            <ul className="ca-bars">
+              {series.map((s) => (
+                <li key={s.name}><div>
+                  <span>{s.name} ({s.year})</span><span className="ca-bar-number">{whole(s.count)}</span>
+                  <span className="ca-bar-track" aria-hidden="true"><span className="ca-bar" style={{ width: `${(s.count / most) * 100}%` }} /></span>
+                </div></li>
+              ))}
+            </ul>
+          </details>
+        </section>
+      )}
+    </>
   );
 }
 
@@ -147,9 +220,12 @@ export default function SiteStatus() {
       </section>
       <div className="ca-split">
         <List title="Pages viewed" rows={report.pages.map((r) => ({ ...r, name: pageName(r.name) }))} empty="No visits recorded yet." />
+        <List title="What visitors opened" rows={report.use.map((r) => ({ ...r, name: openedName(r.name) }))} empty="Nothing recorded yet." />
         <List title="Where visitors came from" rows={report.sources} empty="No visits recorded yet." />
         <List title="Visitor devices" rows={report.devices} empty="No visits recorded yet." />
       </div>
+
+      <Observatory report={report} />
 
       <section className="ca-panel">
         <h2>Security</h2>
