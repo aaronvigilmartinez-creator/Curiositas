@@ -169,3 +169,34 @@
 .ca-value summary { padding: 10px 0; color: #4b2e83; cursor: pointer; }
 .ca-value details span { overflow-wrap: anywhere; }
 .ca-value .ca-field { margin-bottom: 14px; }
+
+.ca-quick { margin: 16px 0; }
+.ca-quick > label { display: block; margin-bottom: 6px; font-weight: 650; }
+.ca-quick > input { width: 100%; }
+.ca-quick .ca-panel { margin-top: 10px; }
+.ca-quick p { margin: 0 0 6px; }
+.ca-hits { margin: 0; padding: 0; list-style: none; }
+.ca-hits li + li { border-top: 1px solid #ece7f2; }
+.ca-hits a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; color: inherit; text-decoration: none; }
+.ca-hit-photo { width: 44px; height: 60px; overflow: hidden; border-radius: 5px; background: #ece8f2; }
+.ca-hit-photo img { width: 100%; height: 100%; object-fit: contain; }
+.ca-more { display: inline-block; padding: 12px 0 4px; color: #4b2e83; }
+.ca-dash > .ca-quick + .ca-categories { margin-top: 0; }
+.ca-checks { margin: 0 0 8px; padding: 0; list-style: none; }
+.ca-checkrow { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 10px 0; }
+.ca-checkrow + .ca-checkrow { border-top: 1px solid #ece7f2; }
+.ca-badge { align-self: start; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 650; text-align: center; }
+.ca-badge-good, .ca-overall-good { background: #e3f4ea; color: #14532d; }
+.ca-badge-warn, .ca-overall-warn { background: #fdf0d9; color: #6f4300; }
+.ca-badge-bad, .ca-overall-bad { background: #fbe4e6; color: #8d1a28; }
+.ca-overall { padding: 14px 16px; border-radius: 12px; }
+.ca-days { display: flex; align-items: flex-end; height: 120px; border-bottom: 1px solid #cfc7da; }
+.ca .ca-days button { display: flex; flex: 1; align-items: flex-end; min-width: 0; min-height: 0; height: 100%; padding: 0 1px; border: 0; border-radius: 0; background: none; }
+.ca-days span { width: 100%; border-radius: 4px 4px 0 0; background: #7352b3; }
+.ca-days button:hover span, .ca-days button:focus-visible span { background: #4b2e83; }
+.ca-axis { display: flex; justify-content: space-between; margin: 6px 0 12px; color: #655c72; font-size: 13px; }
+.ca .ca-panel > .ca-stats + p { margin-top: 16px; }
+@media (max-width: 420px) { .ca nav { gap: 13px; font-size: 15px; } }
+.ca-checkrow { width: 100%; }
+.ca-filled { margin: 18px 0 12px; }
+.ca-dash details summary { padding: 10px 0; color: #4b2e83; cursor: pointer; }

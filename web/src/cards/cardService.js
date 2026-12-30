@@ -34,6 +34,12 @@ export async function photoUrls(paths) {
   return urls;
 }
 
+export async function loadPhoto(path) {
+  const { data, error } = await supabase.storage.from(BUCKET).download(path);
+  if (error) throw new Error("The saved photo could not be opened. Try again.");
+  return data;
+}
+
 const toBase64 = (blob) =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();

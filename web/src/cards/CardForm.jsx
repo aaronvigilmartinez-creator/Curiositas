@@ -6,11 +6,12 @@ export default function CardForm({ initial, saveLabel, busy, onSave, children, h
   const [error, setError] = useState("");
   // Lets the value finder fill in fields without losing other unsaved edits.
   useImperativeHandle(handle, () => ({
+    read: () => form,
     fill: (values) => setForm((f) => {
       const known = toForm(values);
       return { ...f, ...Object.fromEntries(Object.keys(values).filter((k) => k in f).map((k) => [k, known[k]])) };
     }),
-  }), []);
+  }), [form]);
 
   const set = (key, value) =>
     setForm((f) => ({

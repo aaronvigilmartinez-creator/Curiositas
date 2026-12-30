@@ -32,20 +32,26 @@ const plainName = (s) => !words(s).size || same(s, "Base");
 const SPECIAL = ["Insert", "Relic", "Autograph"];
 
 // Cards already in the archive that may be the one just scanned, best first.
-export function findMatches(scan, cards, limit = 5) {
+export function findMatches(scan, cards, limit = 5, photo = "front_path") {
   if (!scan.player) return [];
   return cards
     .filter((c) => same(c.player, scan.player))
     .filter((c) => !c.category || !scan.category || same(c.category, scan.category))
     .filter((c) => !c.version || !scan.version || same(c.version, scan.version))
-    .filter((c) => yearsFit(c.release_year, scan.release_year))
+    // A year that still needs checking, on either side, does not rule a card out.
+    .filter((c) => c.needs_check?.includes("release_year") || scan.needs_check?.includes("release_year")
+      || yearsFit(c.release_year, scan.release_year))
+    .filter((c) => !c.card_number || !scan.card_number || c.needs_check?.includes("card_number")
+      || scan.needs_check?.includes("card_number") || same(c.card_number, scan.card_number))
     .filter((c) => !c.serial_number || !scan.serial_number || same(c.serial_number, scan.serial_number))
     .map((card) => {
       const set = overlap(card.set_name, scan.set_name);
       const name = overlap(card.card_name, scan.card_name);
       const parallel = same(card.parallel, scan.parallel) ? 1 : overlap(card.parallel, scan.parallel);
+      const exactNumber = card.card_number && scan.card_number && same(card.card_number, scan.card_number) ? 3 : 0;
+      const exactYear = card.release_year && same(card.release_year, scan.release_year) ? 1 : 0;
       const exactSet = sameWords(card.set_name, scan.set_name) ? 1 : 0;
-      return { card, set, name, score: set * 2 + exactSet + name * 2 + parallel };
+      return { card, set, name, score: set * 2 + exactSet + name * 2 + parallel + exactNumber + exactYear };
     })
     .filter(({ card, set, name }) => {
       // A detail that is blank on either side is unknown, not different. One real match is still needed.
@@ -58,24 +64,24 @@ export function findMatches(scan, cards, limit = 5) {
       const nameFits = name >= 0.5 || (unnamed && kindFits && setClear);
       return setFits && nameFits && (set >= 0.5 || name >= 0.5);
     })
-    .sort((a, b) => b.score - a.score || Boolean(a.card.front_path) - Boolean(b.card.front_path))
+    .sort((a, b) => b.score - a.score || Boolean(a.card[photo]) - Boolean(b.card[photo]))
     .slice(0, limit)
     .map((m) => m.card);
 }
 
 // Decides what each card in a group photo should do: "new", "skip", or the id of a listed card.
 // A choice you made always wins. Each listed card is used once, so three copies fill three rows.
-export function planGroup(items, cards) {
+export function planGroup(items, cards, photo = "front_path") {
   const taken = new Set(items.map((i) => i.choice).filter(Boolean));
   return items.map((item) => {
     if (!item.draft) return { choice: "skip", options: [], suggested: null, note: "" };
-    const matches = findMatches(item.draft, cards, 20);
-    const open = matches.filter((c) => !c.front_path || c.id === item.choice);
+    const matches = findMatches(item.draft, cards, 20, photo);
+    const open = matches.filter((c) => !c[photo] || c.id === item.choice);
     const likely = open.filter((c) => c.id === item.choice || !taken.has(c.id));
     // Every other listed card of this player without a photo can still be picked by hand.
     const others = cards.filter((c) => same(c.player, item.draft.player)
       && !likely.includes(c)
-      && (c.id === item.choice || (!c.front_path && !taken.has(c.id))));
+      && (c.id === item.choice || (!c[photo] && !taken.has(c.id))));
     const options = [...likely, ...others];
     const suggested = options.find((c) => c.id === item.choice) ?? likely[0] ?? null;
     if (item.choice) return { choice: item.choice, options, suggested, note: "" };
@@ -90,6 +96,9 @@ export function planGroup(items, cards) {
       return { choice: "skip", options, suggested, note: "Your matching cards already have photos. If this is an extra copy, choose the new card option." };
     }
     if (!item.draft.player) return { choice: "skip", options, suggested, note: "The player could not be read. Edit the details to save this card." };
+    if (photo === "back_path") {
+      return { choice: "skip", options, suggested, note: "No match was found for this back. Choose the card it belongs to." };
+    }
     const sameSet = others.some((c) => overlap(c.set_name, item.draft.set_name) >= 0.5);
     return {
       choice: "new",

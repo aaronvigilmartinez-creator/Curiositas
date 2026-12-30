@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getGpkCards } from "../services/gpkService";
+import { recordUse, reportError } from "../services/siteService";
 import { supabase } from "../services/supabaseClient";
 
 export default function GpkCollection() {
@@ -22,6 +23,7 @@ export default function GpkCollection() {
         setCards(data);
       } catch (err) {
         console.error(err);
+        reportError(`GPK catalog did not load: ${err.message}`);
         setError(err.message);
       } finally {
         setLoading(false);
@@ -277,7 +279,10 @@ export default function GpkCollection() {
           type="search"
           placeholder="Search by name, card number, series, set, artist..."
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={(event) => {
+            setSearch(event.target.value);
+            recordUse("gpk-search");
+          }}
           style={{
             width: "100%",
             boxSizing: "border-box",

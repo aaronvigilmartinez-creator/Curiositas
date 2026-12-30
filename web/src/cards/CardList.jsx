@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import CategoryPicker from "./CategoryPicker";
 import { cardsFromCsv } from "./csv";
 import { importCards, photoUrls } from "./cardService";
-import { byPlayerThenYear, describe, money } from "./fields";
+import { describe, money } from "./fields";
+import { searchCards } from "./search";
 
 const SHOWN = 60;
 const unique = (cards, key) =>
@@ -37,7 +38,6 @@ export default function CardList({ cards, onImported }) {
   const show = get("show");
 
   const found = useMemo(() => {
-    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     const shows = {
       rookie: (c) => c.is_rookie,
       auto: (c) => c.is_autograph,
@@ -46,22 +46,19 @@ export default function CardList({ cards, onImported }) {
       graded: (c) => c.grading_status !== "raw",
       check: (c) => c.needs_check.length > 0,
       nophoto: (c) => !c.front_path,
+      noback: (c) => !c.back_path,
       valued: (c) => c.current_value != null,
       novalue: (c) => c.current_value == null,
     };
-    return cards.filter((c) => {
+    return searchCards(cards, q).filter((c) => {
       if (player && c.player !== player) return false;
       if (setName && c.set_name !== setName) return false;
       if (year && c.release_year !== year) return false;
       if (category && c.category !== category) return false;
       if (type && c.card_type !== type) return false;
       if (shows[show] && !shows[show](c)) return false;
-      const text = [
-        c.player, c.team, c.category, c.release_year, c.set_name, c.card_name, c.card_type, c.parallel,
-        c.card_number, c.version, c.serial_number, c.storage_location, c.cert_number, c.notes,
-      ].filter(Boolean).join(" ").toLowerCase();
-      return terms.every((t) => text.includes(t));
-    }).sort(byPlayerThenYear);
+      return true;
+    });
   }, [cards, q, player, setName, year, category, type, show]);
 
   const visible = useMemo(() => found.slice(0, limit), [found, limit]);
@@ -138,14 +135,14 @@ export default function CardList({ cards, onImported }) {
 
       <CategoryPicker cards={cards} value={category} onChange={(v) => set("category", v)} />
       <div className="ca-filters">
-        <input type="search" aria-label="Search cards" placeholder="Search player, set, serial, box…" value={q} onChange={(e) => set("q", e.target.value)} />
+        <input type="search" aria-label="Search cards" placeholder="Search player, card name or any detail" value={q} onChange={(e) => set("q", e.target.value)} />
         {select("player", "All players", plain("player"))}
         {select("set", "All sets", plain("set_name"))}
         {select("year", "All years", plain("release_year"))}
         {select("type", "All types", plain("card_type"))}
         {select("show", "All cards", [
           ["rookie", "Rookies"], ["auto", "Autographs"], ["relic", "Relics"], ["serial", "Serial numbered"],
-          ["graded", "Graded or sent"], ["check", "Needs checking"], ["nophoto", "No photo yet"], ["valued", "Has a value"], ["novalue", "No value yet"],
+          ["graded", "Graded or sent"], ["check", "Needs checking"], ["nophoto", "No photo yet"], ["noback", "No back photo yet"], ["valued", "Has a value"], ["novalue", "No value yet"],
         ])}
       </div>
 
