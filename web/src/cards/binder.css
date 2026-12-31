@@ -1,0 +1,55 @@
+/* The Topps Kids binder at /cards/binder. */
+.ca .kb { color-scheme: dark; margin: -24px calc(50% - 50vw) -72px; padding: 26px max(16px, calc(50vw - 540px)) 48px; background: #02040a center / cover fixed; color: #fffdf5; font-size: 17px; }
+.ca main:has(.kb) { overflow-x: clip; }
+.ca .kb h1, .ca .kb h2, .kb-title { font-family: Marcellus, Georgia, serif; font-weight: 400; letter-spacing: 0; }
+.ca .kb h2 { margin: 26px 0 8px; font-size: 22px; color: #f3d9a0; }
+.ca .kb h2:first-child { margin-top: 0; }
+.kb-sum { margin: 0 0 18px; color: #d3d9e6; }
+.kb-cols { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); align-items: start; gap: 18px 44px; }
+.kb-book { perspective: 1700px; }
+.kb-leaf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border: 12px solid #1b1d22; border-left-width: 26px; border-radius: 4px 14px 14px 4px; box-shadow: 0 24px 60px #000c; transform-origin: left center; touch-action: pan-y; }
+.kb-away { transform: rotateY(-88deg); transition: transform 0.55s ease-in; }
+.kb-from-left { transform: rotateY(-88deg); }
+.kb-settle { transform: rotateY(0); transition: transform 0.7s ease-out; }
+.ca .kb-pocket { position: relative; display: block; width: 100%; min-height: 0; aspect-ratio: 2.6 / 3.6; padding: 0; border: 0; border-radius: 0; background: #0a0f1d66; box-shadow: 0 0 0 6px #1b1d22, inset 0 0 0 1px #ffffff26, inset 0 0 26px #000a; color: inherit; font-weight: 400; text-align: left; }
+.ca .kb-none { background: #1b1d22; }
+.ca .kb-pocket[aria-pressed="true"] { z-index: 3; outline: 2px solid #f3d9a0; outline-offset: 3px; }
+.kb-card, .kb-open { position: absolute; inset: 3.5%; border-radius: 3px; overflow: hidden; }
+.kb-card { background: #fbf5e4; box-shadow: 0 2px 7px #000b; }
+.kb-behind { position: absolute; inset: 2% 1% 5.5% 6%; border-radius: 3px; background: #e9e0c9; }
+.kb-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kb-face { position: absolute; inset: 6.5%; display: flex; flex-direction: column; justify-content: flex-end; padding: 7%; border-radius: 4px; color: #0d1426; font-size: clamp(14px, 4.1vw, 20px); font-weight: 800; line-height: 1.05; overflow-wrap: anywhere; }
+.kb-long { font-size: clamp(12px, 3.1vw, 16px); }
+.kb-face i { position: absolute; top: 5%; left: 7%; font-size: 0.8em; font-style: normal; }
+.kb-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #efe6d2; color: #2b2340; font-size: 14px; animation: kb-flip 0.4s ease-out; }
+.kb-back b { font-size: clamp(32px, 9.5vw, 52px); font-weight: 400; line-height: 1; }
+@keyframes kb-flip { from { transform: rotateY(88deg); } }
+.kb-gold { position: absolute; right: 1%; bottom: 1%; z-index: 2; width: 19%; filter: drop-shadow(0 1px 1px #0008); }
+.kb-open { display: flex; align-items: flex-end; padding: 7%; border: 1.5px dashed #f3d9a08c; font-size: clamp(13px, 3.7vw, 17px); line-height: 1.1; text-shadow: 0 0 6px #000, 0 0 2px #000; overflow-wrap: anywhere; }
+.kb-turn { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; white-space: nowrap; }
+.ca .kb-turn button { padding: 0 15px; border-color: #f3d9a073; border-radius: 22px; background: #02040acc; color: #f3d9a0; font-weight: 500; }
+.kb-side { padding: 20px 22px; border-radius: 14px; background: #02040acc; }
+.kb-side label { display: block; margin-bottom: 6px; }
+.ca .kb-side input:not([type="checkbox"]) { min-height: 48px; border-color: #ffffff59; background: #02040a; }
+.kb-side ul { margin: 0; padding: 0; list-style: none; }
+.kb-side li { padding: 8px 0; border-bottom: 1px solid #ffffff24; }
+.ca .kb-hit { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font-weight: 400; line-height: 1.35; text-align: left; }
+.kb-hit b { color: #f3d9a0; }
+.kb-slip { min-height: 84px; }
+.kb-slip p { margin: 0 0 6px; }
+.kb-title { font-size: 21px; }
+.kb a { color: #f3d9a0; }
+.kb-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.kb-links a { padding: 9px 0; }
+.kb-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
+.ca .kb-map button { display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; place-items: center; gap: 4px; min-height: 52px; padding: 14px 11px; border-color: transparent; border-radius: 7px; background: none; }
+.ca .kb-map button[aria-current] { border-color: #f3d9a0; }
+.kb-map i { width: 6px; height: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1px #f3d9a099; }
+.kb-map .kb-lit { background: #f3d9a0; box-shadow: 0 0 7px #f3d9a088; }
+.kb-note { margin: 12px 0 0; color: #c3cbdd; font-size: 14px; }
+@media (max-width: 860px) {
+  .kb-cols { grid-template-columns: minmax(0, 1fr); }
+  .kb-leaf { gap: 10px; border-width: 9px; border-left-width: 18px; }
+  .ca .kb-pocket { box-shadow: 0 0 0 5px #1b1d22, inset 0 0 0 1px #ffffff26, inset 0 0 20px #000a; }
+}
+@media (prefers-reduced-motion: reduce) { .kb-leaf, .kb-back { transition: none !important; animation: none !important; } }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import CategoryPicker from "./CategoryPicker";
 import QuickSearch from "./QuickSearch";
+import { POCKETS, fillBinder, inSet } from "./binder";
 import { CATEGORIES, describe, money } from "./fields";
 import { breakdown, distinct, mostValuable, portfolio } from "./stats";
 
@@ -116,6 +117,14 @@ export default function Dashboard({ cards }) {
         <div><dt>Sets</dt><dd>{whole(distinct(mine, "set_name"))}</dd></div>
         {!category && <div><dt>Categories</dt><dd>{whole(categories.length)}</dd></div>}
       </dl>
+
+      {mine.some(inSet) && (
+        <section className="ca-panel">
+          <h2>Topps Kids binder</h2>
+          <p>{fillBinder(mine).filter((p) => p.cards.length).length} of {POCKETS} pockets filled.</p>
+          <Link className="ca-more" to="/cards/binder">Open the binder</Link>
+        </section>
+      )}
 
       <section className="ca-panel ca-money">
         <h2>Collection value</h2>
