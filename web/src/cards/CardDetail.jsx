@@ -47,6 +47,20 @@ function Detail({ card, onSaved, onDeleted }) {
     }
   }
 
+  async function savePhotos() {
+    setBusy(true);
+    setMessage("");
+    try {
+      onSaved(await updateCard(card, {}, photos));
+      setPhotos({});
+      setMessage("Photos saved.");
+    } catch (e) {
+      setMessage(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function saveEstimate(values) {
     onSaved(await updateCard(card, values));
     form.current?.fill(values);
@@ -78,9 +92,15 @@ function Detail({ card, onSaved, onDeleted }) {
       <h1>{card.player}</h1>
       <p className="ca-muted">{describe(card)}</p>
       <div className="ca-photos">
-        <PhotoPicker label="Front" photo={photos.front} currentUrl={urls[front]} onPhoto={(p) => setPhotos((x) => ({ ...x, front: p }))} />
-        <PhotoPicker label="Back" photo={photos.back} currentUrl={urls[back]} onPhoto={(p) => setPhotos((x) => ({ ...x, back: p }))} />
+        <PhotoPicker label="Front" photo={photos.front} currentUrl={urls[front]} currentPath={front} onPhoto={(p) => setPhotos((x) => ({ ...x, front: p }))} />
+        <PhotoPicker label="Back" photo={photos.back} currentUrl={urls[back]} currentPath={back} onPhoto={(p) => setPhotos((x) => ({ ...x, back: p }))} />
       </div>
+      {(photos.front || photos.back) && (
+        <div className="ca-actions">
+          <button className="ca-primary" disabled={busy} onClick={savePhotos}>{busy ? "Saving…" : photos.front && photos.back ? "Save these photos" : "Save this photo"}</button>
+          <span className="ca-small">This replaces the photo saved now.</span>
+        </div>
+      )}
       <BackReader card={card} photos={photos} readForm={() => form.current.read()} onUse={saveScan} />
       <ValueFinder key={IDENTITY.map((k) => card[k]).join("|")} card={card} onUse={saveEstimate} />
       <CardForm handle={form} initial={card} saveLabel="Save changes" busy={busy} onSave={save} />

@@ -27,7 +27,6 @@ async function toJpeg(blob, longEdge, quality) {
   }
 }
 
-export const preparePhoto = (file) => toJpeg(file, 1800, 0.88);
 export const makeThumb = (blob) => toJpeg(blob, 480, 0.8);
 // Kept large so each card cut from it stays sharp.
 export const prepareGroupPhoto = (file) => toJpeg(file, 4000, 0.92);

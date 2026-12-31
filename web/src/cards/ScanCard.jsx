@@ -51,7 +51,7 @@ export default function ScanCard({ cards, onSaved }) {
     <section>
       <ScanTabs />
       <h1>Scan a card</h1>
-      <p className="ca-muted">Fill the frame with one card and avoid glare. The back is optional but gives better results.</p>
+      <p className="ca-muted">Take a photo of one card and avoid glare. The background is trimmed away for you. The back is optional but gives better results.</p>
       {done && <p role="status" className="ca-done">{done}</p>}
 
       <div className="ca-photos">

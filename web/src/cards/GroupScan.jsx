@@ -6,22 +6,10 @@ import { createCard, findCards, identifyCard, updateCard } from "./cardService";
 import { describe, fillBlanks, toForm, toRow } from "./fields";
 import { cutCard, prepareGroupPhoto } from "./image";
 import { planGroup } from "./match";
+import { loosen } from "./trim";
 
 const AT_ONCE = 3;
-const MARGIN = 0.02;
 const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-
-// A little room on each side, so a slightly tight outline does not cut off an edge.
-const loosen = (box) => {
-  const x = (box.x2 - box.x1) * MARGIN;
-  const y = (box.y2 - box.y1) * MARGIN;
-  return {
-    ...box,
-    id: crypto.randomUUID(),
-    x1: Math.max(0, box.x1 - x), y1: Math.max(0, box.y1 - y),
-    x2: Math.min(1, box.x2 + x), y2: Math.min(1, box.y2 + y),
-  };
-};
 
 function CardPhoto({ blob, alt }) {
   const url = useMemo(() => URL.createObjectURL(blob), [blob]);
