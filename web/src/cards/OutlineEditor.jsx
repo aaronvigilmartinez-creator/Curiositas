@@ -7,10 +7,10 @@ const SMALLEST = 0.03;
 const STEPS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
 // Shows the group photo with an outline on each card. Outlines can be resized, turned, added or removed.
-export default function OutlineEditor({ url, boxes, onChange, disabled }) {
+export default function OutlineEditor({ url, boxes, onChange, disabled, single = false }) {
   const frame = useRef(null);
   const dragging = useRef(false);
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState(single ? boxes[0].id : null);
   const index = boxes.findIndex((b) => b.id === selected);
 
   const change = (id, values) => onChange((list) => list.map((b) => (b.id === id ? { ...b, ...values } : b)));
@@ -47,17 +47,17 @@ export default function OutlineEditor({ url, boxes, onChange, disabled }) {
       <div className="ca-outline-tools">
         {index >= 0 ? (
           <>
-            <strong>Card {index + 1}</strong>
+            {!single && <strong>Card {index + 1}</strong>}
             <button type="button" disabled={disabled} onClick={() => change(selected, { top: NEXT_TOP[boxes[index].top] })}>Turn</button>
-            <button type="button" disabled={disabled} onClick={() => onChange((list) => list.filter((b) => b.id !== selected))}>Remove</button>
+            {!single && <button type="button" disabled={disabled} onClick={() => onChange((list) => list.filter((b) => b.id !== selected))}>Remove</button>}
           </>
         ) : (
           <span className="ca-muted">Tap a card to adjust its outline.</span>
         )}
-        <button type="button" disabled={disabled} onClick={add}>Add a missing card</button>
+        {!single && <button type="button" disabled={disabled} onClick={add}>Add a missing card</button>}
       </div>
       <div className="ca-outline" ref={frame}>
-        <img src={url} alt="Your group photo" draggable="false" />
+        <img src={url} alt={single ? "Your whole photo" : "Your group photo"} draggable="false" />
         {boxes.map((box, i) => {
           const place = {
             left: `${box.x1 * 100}%`, top: `${box.y1 * 100}%`,
@@ -72,9 +72,9 @@ export default function OutlineEditor({ url, boxes, onChange, disabled }) {
                 aria-label={`Card ${i + 1}, top points ${box.top}`}
                 aria-pressed={active}
                 disabled={disabled}
-                onClick={() => setSelected(active ? null : box.id)}
+                onClick={() => setSelected(active && !single ? null : box.id)}
               >
-                <span>{i + 1}</span>
+                {!single && <span>{i + 1}</span>}
               </button>
               {active && CORNERS.map((corner) => (
                 <button
