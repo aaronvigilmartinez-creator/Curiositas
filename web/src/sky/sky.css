@@ -1,0 +1,9 @@
+.dial { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.where { position: relative; }
+.where > button { min-height: 44px; padding: 0 18px; border: 1px solid #f3d9a073; border-radius: 22px; background: #02040acc; color: #f3d9a0; font: inherit; cursor: pointer; }
+.where > button:hover { border-color: #f3d9a0; }
+.where-card { position: absolute; right: 0; top: 52px; z-index: 6; box-sizing: border-box; width: min(360px, calc(100vw - 32px)); padding: 16px 18px; border: 1px solid #f3d9a052; border-radius: 12px; background: #050914; color: #fffdf5; text-align: left; line-height: 1.45; }
+.where-card p { margin: 0; }
+.where-card p + p { margin-top: 10px; }
+.where-credit { color: #c3cbdd; font-size: 14px; }
+.where-card a { color: #f3d9a0; }

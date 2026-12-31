@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
-import Curiositas from "./components/Curiositas";
+import Curiositas, { HomeFooter } from "./components/Curiositas";
 import AuthPanel from "./auth/AuthPanel";
 import SecurityProbe from "./auth/SecurityProbe";
 import { AuthProvider } from "./auth/AuthContext";
@@ -13,6 +13,7 @@ function Home() {
     <>
       <Curiositas />
       <AuthPanel />
+      <HomeFooter />
       {import.meta.env.DEV && <SecurityProbe />}
     </>
   );

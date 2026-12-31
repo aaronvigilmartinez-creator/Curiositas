@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import CategoryPicker from "./CategoryPicker";
+import Gauge from "./Gauge";
 import QuickSearch from "./QuickSearch";
 import { POCKETS, fillBinder, inSet } from "./binder";
 import { CATEGORIES, describe, money } from "./fields";
@@ -37,17 +38,6 @@ function Bars({ title, groups, measure, link, first = FIRST }) {
         <button className="ca-link" onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${groups.length}`}</button>
       )}
     </section>
-  );
-}
-
-function Progress({ label, done, of, to, action }) {
-  const left = of - done;
-  return (
-    <div className="ca-progress">
-      <p><strong>{label}</strong> <span>{whole(done)} of {whole(of)}</span></p>
-      <span className="ca-bar-track" aria-hidden="true">{done > 0 && <span className="ca-bar" style={{ width: `${(done / of) * 100}%` }} />}</span>
-      {left > 0 ? <Link to={to}>{action(left)}</Link> : <span className="ca-small">All done</span>}
-    </div>
   );
 }
 
@@ -118,13 +108,20 @@ export default function Dashboard({ cards }) {
         {!category && <div><dt>Categories</dt><dd>{whole(categories.length)}</dd></div>}
       </dl>
 
-      {mine.some(inSet) && (
-        <section className="ca-panel">
-          <h2>Topps Kids binder</h2>
-          <p>{fillBinder(mine).filter((p) => p.cards.length).length} of {POCKETS} pockets filled.</p>
-          <Link className="ca-more" to="/cards/binder">Open the binder</Link>
-        </section>
-      )}
+      <section className="ca-panel">
+        <h2>Archive progress</h2>
+        <div className="ck-gauges">
+          <Gauge label="Photographed" done={mine.filter((c) => c.front_path).length} of={mine.length}
+            to={to("show", "nophoto")} action={(n) => `See the ${n} without photos`} />
+          <Gauge label="Backs photographed" done={mine.filter((c) => c.back_path).length} of={mine.length}
+            to={to("show", "noback")} action={(n) => `See the ${n} without backs`} />
+          <Gauge label="Details confirmed" done={mine.filter((c) => c.needs_check.length === 0).length} of={mine.length}
+            to={to("show", "check")} action={(n) => `See the ${n} to check`} />
+          {mine.some(inSet) && (
+            <Gauge label="Topps Kids binder" done={fillBinder(mine).filter((p) => p.cards.length).length} of={POCKETS} to="/cards/binder" action={(n) => `${n} open pockets`} />
+          )}
+        </div>
+      </section>
 
       <section className="ca-panel ca-money">
         <h2>Collection value</h2>
@@ -161,18 +158,6 @@ export default function Dashboard({ cards }) {
             </div>
           </dl>
         )}
-      </section>
-
-      <section className="ca-panel">
-        <h2>Archive progress</h2>
-        <div className="ca-split">
-          <Progress label="Photographed" done={mine.filter((c) => c.front_path).length} of={mine.length}
-            to={to("show", "nophoto")} action={(n) => `See the ${n} without photos`} />
-          <Progress label="Backs photographed" done={mine.filter((c) => c.back_path).length} of={mine.length}
-            to={to("show", "noback")} action={(n) => `See the ${n} without backs`} />
-          <Progress label="Details confirmed" done={mine.filter((c) => c.needs_check.length === 0).length} of={mine.length}
-            to={to("show", "check")} action={(n) => `See the ${n} to check`} />
-        </div>
       </section>
 
       {top.length > 0 && (
