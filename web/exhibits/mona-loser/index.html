@@ -292,6 +292,9 @@ stage.addEventListener('pointerdown',e=>{if(!e.target.closest('button,#place')&&
 addEventListener('hashchange',()=>{const k=bySlug(location.hash.slice(1));if(k)go(k,0,1)});
 const start=bySlug(location.hash.slice(1));if(start){cur=start;side=N[start].w||0}else{const ks=['mona','bill','dirty','lisa','warhol','andy','vincent','piet','harry','tor','duchamp','theft'];let last='';try{last=localStorage.getItem('curiositas-last')||''}catch{}const o=ks.filter(k=>k!==last);cur=o[Math.random()*o.length|0]}try{localStorage.setItem('curiositas-last',cur)}catch{}show(cur);size();const ro=new ResizeObserver(size);ro.observe(stage);
 from=[at(cur)[0]-160,at(cur)[1]-90,at(cur)[2]-1500];to=at(cur);cam=from;t0=performance.now();dur=calm?1:4200;requestAnimationFrame(draw);
+// Leaving pulls back into the dark, and the home sky picks the flight up from there.
+document.querySelector('.mark a').onclick=e=>{if(calm||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(turn)return;from=cam;to=[cam[0],cam[1],cam[2]-5200];t0=performance.now();dur=2800;$('body').classList.add('away');document.body.style.pointerEvents='none';document.body.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:1500,fill:'forwards'});try{sessionStorage.setItem('curiositas-voyage','1')}catch{}setTimeout(()=>location.assign('/'),1500)};
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 }
 </script><script type="module" src="/src/exhibits/monaLoserPhotos.js"></script>
 </body></html>

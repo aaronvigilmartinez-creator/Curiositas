@@ -12,11 +12,15 @@ export const SKIES = [
 const KEY = "curiositas-sky";
 export const skyUrl = (sky) => `/exhibits/mona-loser/skies/${sky.src}.jpg`;
 
+let here = null;
+export const currentSky = () => here ?? SKIES[0];
+
 export function pickSky() {
   let last = null;
   try { last = localStorage.getItem(KEY); } catch { /* storage may be off */ }
   const others = SKIES.filter((s) => s.src !== last);
   const sky = others[Math.floor(Math.random() * others.length)];
   try { localStorage.setItem(KEY, sky.src); } catch { /* storage may be off */ }
+  here = sky;
   return sky;
 }
