@@ -105,7 +105,7 @@ export default function CardList({ cards, onImported }) {
   if (cards.length === 0) {
     return (
       <section className="ca-empty">
-        <h1>My cards</h1>
+        <h1>My Universe</h1>
         <p>Your archive is empty. Scan your first card, or import a list you already have.</p>
         <div className="ca-actions">
           <Link className="ca-button ca-primary" to="/cards/scan">Scan a card</Link>
@@ -126,7 +126,7 @@ export default function CardList({ cards, onImported }) {
 
   return (
     <section>
-      <h1>My cards</h1>
+      <h1>My Universe</h1>
       <p className="ca-muted">
         {found.length === cards.length ? `${cards.length} cards` : `${found.length} of ${cards.length} cards`}
         {valued.length > 0 && ` · ${sum(valued, "current_value")} value (${valued.length} priced)`}

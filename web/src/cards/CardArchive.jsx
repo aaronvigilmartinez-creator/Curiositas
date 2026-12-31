@@ -22,7 +22,7 @@ export default function CardArchive() {
         <Link to="/" className="ca-brand">Curiositas</Link>
         {userId && (
           <nav>
-            <NavLink to="/cards" end>My cards</NavLink>
+            <NavLink to="/cards" end>My Universe</NavLink>
             <NavLink to="/cards/dashboard">Dashboard</NavLink>
             <NavLink to="/cards/scan">Scan</NavLink>
             {isOwner && <NavLink to="/cards/site">Site</NavLink>}

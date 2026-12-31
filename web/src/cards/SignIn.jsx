@@ -19,7 +19,7 @@ export default function SignIn() {
 
   return (
     <form className="ca-signin ca-form" onSubmit={submit}>
-      <h1>My cards</h1>
+      <h1>My Universe</h1>
       <p className="ca-muted">This archive is private. Sign in to see it.</p>
       <div className="ca-field">
         <label htmlFor="ca-email">Email</label>

@@ -12,7 +12,7 @@
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px;
   padding: 12px 20px; background: #fff; border-bottom: 1px solid #e4dfea;
 }
-.ca nav { display: flex; align-items: center; gap: 18px; }
+.ca nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .ca nav a { color: #5f566c; text-decoration: none; padding: 10px 0; }
 .ca nav a.active { color: #17141f; font-weight: 650; }
 .ca-brand { color: #17141f; font-weight: 700; text-decoration: none; padding: 10px 0; }
