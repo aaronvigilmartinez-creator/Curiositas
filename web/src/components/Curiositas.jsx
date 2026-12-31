@@ -4,6 +4,7 @@ import GpkCollection from "./GpkCollection";
 import { useAuth } from "../auth/AuthContext";
 import { recordUse, reportError } from "../services/siteService";
 import { supabase } from "../services/supabaseClient";
+import FloatingCard from "./FloatingCard";
 import Dial from "../sky/Dial";
 import WhereAmI from "../sky/WhereAmI";
 import { pickSky, skyUrl } from "../sky/skies";
@@ -42,7 +43,7 @@ async function loadUniverse() {
 
 // Where each destination sits in the sky, as percentages. Wide screens, then phones.
 const PLACES = [
-  [[17, 47], [27, 43]], [[83, 45], [73, 50]], [[24, 74], [25, 62]], [[76, 73], [75, 69]], [[37, 58], [27, 76]], [[63, 58], [73, 84]],
+  [[17, 47], [27, 33]], [[83, 45], [73, 36]], [[20, 72], [25, 63]], [[80, 71], [75, 65]], [[33, 60], [20, 48]], [[67, 60], [80, 51]],
 ];
 const CENTER = [[50, 82], [50, 87]];
 
@@ -90,7 +91,7 @@ function Museum({ museum, galleries, exhibits, counts }) {
 }
 
 export default function Curiositas() {
-  const { isOwner } = useAuth();
+  const { isOwner, user } = useAuth();
   const [sky] = useState(pickSky);
   const [lit, setLit] = useState(false);
   const [data, setData] = useState(null);
@@ -143,7 +144,13 @@ export default function Curiositas() {
         <Lines count={stars.length} view={0} />
         <Lines count={stars.length} view={1} />
         <div className="hm-dial"><Dial /></div>
+        {user && <FloatingCard key={user.id} />}
         <nav aria-label="Places to explore">
+          <Link className="hm-equation" to="/meaning">
+            <span className="hm-terms">Object + Explorer + Context</span>
+            <span className="hm-equals">= Meaning</span>
+            <span className="hm-note">What Curiositas is</span>
+          </Link>
           {stars.map(({ key, ...star }, i) => <Star key={key} place={PLACES[i]} {...star} />)}
         </nav>
       </header>

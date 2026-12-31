@@ -1,0 +1,5 @@
+.voyage { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; pointer-events: none; }
+.voyage-hop { z-index: 15; }
+/* The page fades above the stars while it leaves and arrives. */
+#root { overflow-x: clip; }
+#root h1:focus { outline: none; }

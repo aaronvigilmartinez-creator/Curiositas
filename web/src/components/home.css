@@ -20,6 +20,10 @@
 .hm-star:hover .hm-point, .hm-star:focus-visible .hm-point { transform: scale(2); }
 .hm-name { font-family: Marcellus, Georgia, serif; font-size: 23px; }
 .hm-note { color: #d5dbe8; font-size: 16px; }
+.hm a.hm-equation { position: absolute; left: 50%; top: 82%; z-index: 2; display: grid; justify-items: center; width: max-content; max-width: 96vw; padding: 10px 14px; transform: translate(-50%, -50%); color: #fff6dc; line-height: 1.2; text-align: center; text-decoration: none; text-shadow: 0 0 14px #02040a, 0 0 6px #02040a, 0 0 3px #02040a; }
+.hm-terms { font: 24px/1.25 Marcellus, Georgia, serif; }
+.hm-equals { font: 42px/1.15 Marcellus, Georgia, serif; color: #ffe9b8; transition: text-shadow 0.6s; }
+.hm-equation:hover .hm-equals { text-shadow: 0 0 26px #ffe9b8, 0 0 8px #02040a; }
 .hm-section { box-sizing: border-box; max-width: 1080px; margin: 0 auto; padding: 72px 24px 24px; scroll-margin-top: 0; }
 .hm h2 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.15; }
 .hm-lead { max-width: 60ch; margin: 12px 0; font-size: 20px; }
@@ -46,9 +50,27 @@
   .hm-wide { display: none; }
   .hm-phone { display: block; }
   .hm a.hm-star, .hm-star { left: var(--px); top: var(--py); width: 170px; margin-left: -85px; }
-  .hm-title { top: 13%; }
+  .hm-title { top: 11%; }
+  .hm a.hm-equation { top: 87%; }
+  .hm-terms { font-size: 20px; }
+  .hm-equals { font-size: 34px; }
   .hm-dial { top: 87%; }
   .hm-name { font-size: 21px; }
   .hm-section { padding-top: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { .hm-photo, .hm-point { transition: none; } }
+
+.hm a.hm-card { position: absolute; left: 50%; top: 56%; z-index: 1; display: grid; justify-items: center; width: 190px; transform: translate(-50%, -50%); color: #fffdf5; text-align: center; text-decoration: none; animation: hm-rise 2.4s ease-out; }
+.hm-card::before { content: ""; position: absolute; left: 50%; top: 45%; width: 340px; height: 340px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, #f3d9a04d, transparent); }
+.hm-space { position: relative; width: 100%; height: clamp(150px, 24vh, 230px); perspective: 900px; animation: hm-bob 7s ease-in-out infinite alternate; }
+.hm-turn { position: absolute; inset: 0; transform-style: preserve-3d; animation: hm-sway 11s ease-in-out infinite alternate; }
+.hm-both .hm-turn { animation: hm-turn 26s ease-in-out infinite; }
+.hm-turn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 16px 20px #000b); }
+.hm-turn img + img { transform: rotateY(180deg); }
+.hm-card-name { position: relative; max-width: 100%; margin-top: 10px; overflow: hidden; font-size: 16px; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 0 10px #02040a, 0 0 4px #02040a; }
+@keyframes hm-rise { from { opacity: 0; margin-top: 50px; } }
+@keyframes hm-bob { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+@keyframes hm-sway { from { transform: rotateY(-20deg) rotateX(3deg); } to { transform: rotateY(20deg) rotateX(-3deg); } }
+@keyframes hm-turn { 0% { transform: rotateY(-14deg); } 38% { transform: rotateY(14deg); } 50% { transform: rotateY(168deg); } 86% { transform: rotateY(192deg); } 100% { transform: rotateY(346deg); } }
+@media (max-width: 760px) { .hm a.hm-card { top: 54%; width: 118px; } .hm-space { height: clamp(120px, 18vh, 160px); } .hm-card-name { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hm a.hm-card, .hm-space, .hm .hm-turn { animation: none; } }

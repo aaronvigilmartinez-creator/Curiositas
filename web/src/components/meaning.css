@@ -1,0 +1,41 @@
+.mn { position: relative; min-height: 100svh; color: #fffdf5; font: 20px/1.6 "Alegreya Sans", system-ui, sans-serif; }
+.mn a { color: #f3d9a0; }
+.mn :focus-visible { outline: 2px solid #f3d9a0; outline-offset: 4px; }
+.mn-sky { position: fixed; inset: 0; background-size: cover; background-position: center; }
+.mn-bar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: max(16px, env(safe-area-inset-top)) 16px 0; font-size: 18px; }
+.mn-bar > a { padding: 8px 4px; font: 22px/1.2 Marcellus, Georgia, serif; letter-spacing: 0.08em; text-decoration: none; }
+.mn-top { position: relative; display: grid; place-items: center; min-height: min(62svh, 540px); }
+.mn-top .dial { width: min(900px, 104%); }
+.mn h1 { position: absolute; margin: 0; padding: 0 12px; font: 400 clamp(46px, 9vw, 92px)/1.1 Marcellus, Georgia, serif; color: #ffe9b8; text-align: center; text-shadow: 0 0 26px #02040a, 0 0 8px #02040a; }
+.mn h1 span { display: block; margin-bottom: 6px; font-size: clamp(21px, 4.4vw, 42px); color: #fff6dc; }
+.mn-text { position: relative; box-sizing: border-box; max-width: 720px; margin: 0 auto; padding: 0 22px max(72px, env(safe-area-inset-bottom)); }
+.mn-text section, .mn-terms { margin: 76px 0 0; }
+.mn-text p + p { margin-top: 16px; }
+.mn-lead { font: clamp(23px, 3.4vw, 29px)/1.45 Marcellus, Georgia, serif; }
+.mn h2 { margin: 0 0 14px; font: 400 clamp(29px, 4.6vw, 38px)/1.2 Marcellus, Georgia, serif; color: #f3d9a0; }
+.mn .mn-say { font: clamp(23px, 3.4vw, 29px)/1.4 Marcellus, Georgia, serif; color: #ffe9b8; }
+.mn-terms { display: grid; gap: 26px; }
+.mn-terms div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; }
+.mn-terms dt { font: 25px/1.3 Marcellus, Georgia, serif; color: #f3d9a0; }
+.mn-terms dd { margin: 0; }
+.mn-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mn-choices fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.mn-choices legend { margin-bottom: 8px; padding: 0; color: #d5dbe8; }
+.mn-choices button { display: block; width: 100%; min-height: 48px; margin-bottom: 8px; padding: 9px 14px; border: 1px solid #f3d9a066; border-radius: 10px; background: #02040ab3; color: #fffdf5; font: inherit; font-size: 18px; line-height: 1.25; text-align: left; cursor: pointer; }
+.mn-choices button[aria-pressed="true"] { border-color: #f3d9a0; background: #f3d9a0; color: #0b1020; }
+.mn-result { min-height: 7em; margin-top: 18px; }
+.mn-result span { display: block; color: #d5dbe8; }
+.mn-result strong { display: block; font: 400 clamp(26px, 4.4vw, 36px)/1.3 Marcellus, Georgia, serif; color: #ffe9b8; animation: mn-emerge 1.1s ease-out; }
+@keyframes mn-emerge { from { opacity: 0; transform: scale(0.94); } }
+.mn footer { margin-top: 96px; text-align: center; }
+.mn-text .mn-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 32px; margin-top: 30px; }
+.mn-ways a { padding: 10px 0; }
+@media (max-width: 600px) {
+  .mn-top { min-height: 380px; }
+  .mn-text section, .mn-terms { margin-top: 60px; }
+  .mn-terms div { grid-template-columns: 1fr; gap: 2px; }
+  .mn-choices { grid-template-columns: 1fr; gap: 12px; }
+  .mn-choices fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+  .mn-choices legend { margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .mn-result strong { animation: none; } }

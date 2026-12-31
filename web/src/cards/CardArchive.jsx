@@ -26,7 +26,7 @@ export default function CardArchive() {
       </header>
       {userId && <Console isOwner={isOwner} />}
       <main>
-        {userId === undefined && <p>Loading…</p>}
+        {userId === undefined && <p data-loading>Loading…</p>}
         {userId === null && <SignIn />}
         {userId && <Archive key={userId} />}
       </main>
@@ -57,7 +57,7 @@ function Archive() {
       </div>
     );
   }
-  if (!cards) return <p>Loading your cards…</p>;
+  if (!cards) return <p data-loading>Loading your cards…</p>;
 
   return (
     <Routes>
