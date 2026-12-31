@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import CategoryPicker from "./CategoryPicker";
+import Cockpit from "./Cockpit";
 import { cardsFromCsv } from "./csv";
 import { importCards, photoUrls } from "./cardService";
 import { describe, money } from "./fields";
@@ -126,6 +127,7 @@ export default function CardList({ cards, onImported }) {
 
   return (
     <section>
+      <Cockpit cards={cards} value={category} onChange={(v) => set("category", v)} />
       <h1>My Universe</h1>
       <p className="ca-muted">
         {found.length === cards.length ? `${cards.length} cards` : `${found.length} of ${cards.length} cards`}

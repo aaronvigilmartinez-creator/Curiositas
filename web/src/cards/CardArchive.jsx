@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, NavLink, Route, Routes } from "react-router-dom";
+import { Link, Route, Routes } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import Binder from "./Binder";
 import CardDetail from "./CardDetail";
 import CardList from "./CardList";
+import Console from "./Console";
 import Dashboard from "./Dashboard";
 import GroupScan from "./GroupScan";
 import ScanCard from "./ScanCard";
@@ -11,25 +12,19 @@ import SignIn from "./SignIn";
 import SiteStatus from "./SiteStatus";
 import { listCards } from "./cardService";
 import "./cards.css";
+import "./cockpit.css";
 
 export default function CardArchive() {
   const { user, loading, signOut, isOwner } = useAuth();
   const userId = loading ? undefined : user?.id ?? null;
 
   return (
-    <div className="ca">
+    <div className={userId ? "ca ca-in" : "ca"}>
       <header>
         <Link to="/" className="ca-brand">Curiositas</Link>
-        {userId && (
-          <nav>
-            <NavLink to="/cards" end>My Universe</NavLink>
-            <NavLink to="/cards/dashboard">Dashboard</NavLink>
-            <NavLink to="/cards/scan">Scan</NavLink>
-            {isOwner && <NavLink to="/cards/site">Site</NavLink>}
-            <button className="ca-link" onClick={signOut}>Sign out</button>
-          </nav>
-        )}
+        {userId && <button className="ca-link" onClick={signOut}>Sign out</button>}
       </header>
+      {userId && <Console isOwner={isOwner} />}
       <main>
         {userId === undefined && <p>Loading…</p>}
         {userId === null && <SignIn />}
