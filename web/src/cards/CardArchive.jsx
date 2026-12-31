@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import Binder from "./Binder";
 import CardDetail from "./CardDetail";
 import CardList from "./CardList";
 import Dashboard from "./Dashboard";
@@ -67,6 +68,7 @@ function Archive() {
     <Routes>
       <Route index element={<CardList cards={cards} onImported={load} />} />
       <Route path="dashboard" element={<Dashboard cards={cards} />} />
+      <Route path="binder" element={<Binder cards={cards} />} />
       <Route path="site" element={<SiteStatus />} />
       <Route path="scan" element={<ScanCard cards={cards} onSaved={saved} />} />
       <Route path="scan/group" element={<GroupScan cards={cards} onSaved={saved} />} />

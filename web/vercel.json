@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/exhibits/mona-loser",
+      "destination": "/exhibits/mona-loser/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

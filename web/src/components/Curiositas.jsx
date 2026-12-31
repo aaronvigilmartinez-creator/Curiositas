@@ -215,6 +215,9 @@ export default function Curiositas() {
             Curiositas Supra Omnia
           </div>
 
+          <a href="/exhibits/mona-loser/" style={{ ...myCardsLinkStyle, marginRight: "12px" }}>
+            Enter the Mona Loser constellation
+          </a>
           <Link to="/cards" style={myCardsLinkStyle}>
             My Cards
           </Link>
