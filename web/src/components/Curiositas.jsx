@@ -219,7 +219,7 @@ export default function Curiositas() {
             Enter the Mona Loser constellation
           </a>
           <Link to="/cards" style={myCardsLinkStyle}>
-            My Cards
+            My Universe
           </Link>
           {isOwner && (
             <Link to="/cards/site" style={{ ...myCardsLinkStyle, marginLeft: "12px" }}>

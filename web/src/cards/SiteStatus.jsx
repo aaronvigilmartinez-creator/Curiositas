@@ -9,7 +9,7 @@ const when = (t) => new Date(t).toLocaleString("en-US", { month: "short", day: "
 const dayName = (d) => new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 const plural = (n, word) => `${whole(n)} ${word}${n === 1 ? "" : "s"}`;
 
-const PAGES = { "/": "Home page", "/cards": "My cards sign-in", "/other": "Other pages" };
+const PAGES = { "/": "Home page", "/cards": "My Universe sign-in", "/other": "Other pages" };
 const pageName = (path) => PAGES[path] ?? path;
 const openedName = (path) => {
   if (path === "/in/gpk-search") return "Searched the GPK catalog";
