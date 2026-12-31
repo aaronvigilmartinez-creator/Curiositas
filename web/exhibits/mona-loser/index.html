@@ -19,6 +19,7 @@ a{color:var(--gold)}button,textarea{font:inherit;color:inherit}
 #sky{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y}
 #stage{position:relative;overflow:hidden;cursor:grab}
 .obj{position:absolute;left:0;top:0;width:260px;height:320px;margin:-160px 0 0 -130px;pointer-events:none;will-change:transform,opacity}
+.own{position:absolute;left:28px;top:14px;width:204px;height:284px;object-fit:contain;border-radius:6px;filter:drop-shadow(0 10px 22px #000a)}.pair .own{width:160px;height:222px;top:46px;left:-22px;transform:rotate(-6deg)}.pair .own+.own{left:122px;transform:rotate(5deg)}
 .obj svg{width:100%;height:100%;overflow:visible;display:block}
 .rev{position:absolute;inset:0;transform:scaleX(-1)}.rev[hidden]{display:none}.turnb{margin:0 0 6px}
 .star{position:absolute;left:0;top:0;border:0;background:none;padding:12px 14px;min-height:44px;cursor:pointer;color:var(--gold);white-space:nowrap;font-size:15px;transition:opacity 1.2s}
@@ -53,7 +54,7 @@ details{margin-top:26px;color:var(--soft);font-size:15px}summary{cursor:pointer;
 <div id="app">
 <section id="stage" aria-label="The constellation. Drag to look around."><p class="mark"><a href="/" style="color:inherit;text-decoration:none">CURIOSITAS</a></p><div id="top"><button id="where" class="pill" aria-expanded="false" aria-controls="place">Where am I?</button><button id="wide" class="pill">Step back</button></div><div id="place" role="status" hidden></div><div id="objs" aria-hidden="true"></div><div id="stars"></div>
 <div id="trail"><button id="back" class="pill" hidden>Drift back</button><span id="path"></span></div></section>
-<main id="panel"><div id="body"></div>
+<main id="panel"><div id="body"></div><p id="mine" class="kind" hidden>You’re signed in, so your own scans are showing. Visitors see drawings.</p>
 <details><summary>How to read the evidence</summary><p>Each connection carries its own level, from Curiositas's Evidence Ladder. More filled dots mean stronger support, never certainty.</p><ol start="0" style="padding-left:22px"><li>Claimed</li><li>Community observed</li><li>Physical evidence</li><li>Independent corroboration</li><li>Manufacturer evidence</li><li>Documents plus a physical specimen</li><li>Professionally authenticated</li></ol><p>The drawings here are original stand-ins. No Topps card art is shown. Behind each front lies a second sky, with a second photograph. Each sky is a NASA photograph, darkened so the text stays readable. Ask “Where am I?” for its name and credit. NASA doesn’t endorse this page. Curiositas is not affiliated with Topps, and card names belong to their owners.</p></details></main>
 </div>
 <script>
@@ -260,9 +261,10 @@ function show(k){seen.add(k);const n=N[k];$('body').innerHTML=`<p class="kind">$
  if(n.turn)$('turn').onclick=()=>flip(1);
  if(n.box){const a=$('thought');try{a.value=localStorage.getItem('curiositas-thought')||''}catch{}a.oninput=()=>{try{localStorage.setItem('curiositas-thought',a.value)}catch{}}}
  $('back').hidden=!trail.length;$('path').textContent=wide?'':trail.length?'Your path: '+[...trail.slice(-3),k].map(x=>N[x].t).join(' → '):n.turn?`Drag the card all the way around to see its ${n.w?'front':'back'}.`:'Drag to look around. Follow a star, or step back.'}
+window.showOwnPhotos=(k,fronts,back)=>{const n=N[k],im=u=>`<img class="own" src="${u}" alt="">`,put=(m,front,rev)=>{const d=document.createElement('div');if(fronts.length>1)d.className='pair';d.innerHTML=front;m.el.firstElementChild.replaceWith(d);if(rev&&m.turn)m.el.querySelector('.rev').innerHTML=rev;m.flip=undefined},f=fronts.map(im).join('');put(n,f,back&&im(back));if(back&&n.b)put(N[n.b],im(back),f);else if(n.b)N[n.b].el.querySelector('.rev').innerHTML=f;n.scanned=!!back;$('mine').hidden=false};
 const PEEK='Nobody has recorded this side here yet. Scan it, and it can open a sky of its own.';
 function flip(dir){if(dur||turn||wide)return;const n=N[cur],real=n.turn===2;if(!n.turn)return;hold=null;const z=peek?0:180*dir;turn={t:performance.now(),d:calm?1:Math.max(500,1700*Math.abs(z-rot)/180),a:rot,z,w:real};if(real)$('body').classList.add('away')}
-function landed(){const w=turn.w;rotAim=rot=turn.z;turn=null;if(!w){peek=!peek;if($('turn')){$('turn').textContent=peek?'Turn it back':'Turn it over';$('peek').textContent=peek?PEEK:''}return}
+function landed(){const w=turn.w;rotAim=rot=turn.z;turn=null;if(!w){peek=!peek;if($('turn')){$('turn').textContent=peek?'Turn it back':'Turn it over';$('peek').textContent=peek&&!N[cur].scanned?PEEK:''}return}
  const o=at(cur);if(trail.back)trail.back=0;else trail.push(cur);cur=N[cur].b;side^=1;rot=rotAim=0;const c=at(cur);dox=dox.map((v,i)=>v+o[i]-c[i]);cam=cam.map((v,i)=>v+c[i]-o[i]);spx+=c[0]-o[0];spy+=c[1]-o[1];history.replaceState(null,'','#'+slug(cur));place0();show(cur);$('panel').scrollTop=0;$('body').classList.remove('away');document.querySelector('h1').focus({preventScroll:true})}
 const place0=()=>{$('place').hidden=true;$('where').setAttribute('aria-expanded',false)};
 function step(){if(dur||turn)return;if(peek){peek=false;rot=rotAim=0}wide=!wide;document.body.classList.toggle('far',wide);$('wide').textContent=wide?'Return':'Step back';if(innerWidth<=760)scrollTo(0,0);size();look=[0,0];aim=[0,0];from=cam;to=wide?home():at(cur);t0=performance.now();dur=calm?1:5200;$('back').hidden=wide||!trail.length;
@@ -282,4 +284,5 @@ addEventListener('hashchange',()=>{const k=bySlug(location.hash.slice(1));if(k)g
 const start=bySlug(location.hash.slice(1));if(start){cur=start;side=N[start].w||0}else{const ks=['mona','bill','dirty','lisa','warhol','andy','vincent','piet','harry','tor','duchamp','theft'];let last='';try{last=localStorage.getItem('curiositas-last')||''}catch{}const o=ks.filter(k=>k!==last);cur=o[Math.random()*o.length|0]}try{localStorage.setItem('curiositas-last',cur)}catch{}show(cur);size();const ro=new ResizeObserver(size);ro.observe(stage);
 from=[at(cur)[0]-160,at(cur)[1]-90,at(cur)[2]-1500];to=at(cur);cam=from;t0=performance.now();dur=calm?1:4200;requestAnimationFrame(draw);
 }
-</script></body></html>
+</script><script type="module" src="/src/exhibits/monaLoserPhotos.js"></script>
+</body></html>
