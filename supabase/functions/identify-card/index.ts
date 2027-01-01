@@ -56,6 +56,7 @@ Rules:
 - set_name: product name without the year, such as "Panini Prizm WNBA" or "Donruss WNBA".
 - card_name: "Base", or the insert name such as "Net Marvels".
 - parallel: color or finish name, empty for a plain base card. A Panini Silver Prizm says PRIZM on the back; without the back, flag parallel.
+- 1992 Topps Kids: count the small stars printed just before the copyright line on the back. parallel is "One star" or "Two stars". If you cannot count them clearly, give your best reading and flag parallel. The back may be the only photo. If no photo shows the back, leave parallel empty. Star stickers on a sleeve or pocket do not count.
 - card_number: the printed number on the back, without "No." or "#".
 - serial_number: only a stamped number such as "157/199". Read it digit by digit. If any digit is unclear, flag it.
 - is_rookie: only if the card shows an RC, Rated Rookie or similar mark.
