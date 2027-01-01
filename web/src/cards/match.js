@@ -27,6 +27,35 @@ const sameWords = (a, b) => {
   const y = words(b);
   return x.size === y.size && [...x].every((w) => y.has(w));
 };
+// First names that stand for the same person. Each scan still has to match on set and number too.
+const NICKNAMES = [
+  "len lenny leonard", "ben benny benito benjamin", "doc dwight", "rock tim timothy", "mike michael",
+  "bob bobby rob robby robert", "bill billy will willie william", "jim jimmy james", "joe joey joseph",
+  "tom tommy thomas", "dave david", "dan danny daniel", "ken kenny kenneth", "ron ronnie ronald",
+  "rick ricky rickey richard richie", "steve steven stephen", "chris christopher", "greg gregory",
+  "ed eddie edward", "andy andrew", "tony anthony", "matt matthew", "nick nicholas", "sam sammy samuel",
+  "fred freddie frederick", "pete peter", "jeff jeffrey", "larry lawrence", "ray raymond", "charlie chuck charles",
+  "alex alexander", "pat patrick", "don donnie donald", "gary garry", "johnny john jon jonathan",
+].map((g) => g.split(" "));
+const SUFFIX = /^(jr|sr|ii|iii|iv)$/;
+function nameParts(s) {
+  // "B. J. Surhoff" and "BJ Surhoff" are the same name.
+  const all = [...String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’]/g, "").replace(/[.\s]+/g, " ").replace(/\b([a-z]) (?=[a-z]\b)/g, "$1").split(/[^a-z0-9]+/).filter(Boolean)];
+  const suffix = all.length > 1 && SUFFIX.test(all.at(-1)) ? all.pop() : "";
+  return { first: all.slice(0, -1).join(" "), last: all.at(-1) ?? "", suffix };
+}
+function samePlayer(a, b) {
+  if (same(a, b)) return true;
+  const x = nameParts(a);
+  const y = nameParts(b);
+  if (!x.first || !y.first || x.last !== y.last || (x.suffix && y.suffix && x.suffix !== y.suffix)) return false;
+  return x.first === y.first || NICKNAMES.some((g) => g.includes(x.first) && g.includes(y.first));
+}
+// A 1992 Topps Kids back shows one star or two. When both are known and differ, it is the other version.
+const stars = (s) => /^(one|two) stars?$/i.exec(String(s ?? "").trim())?.[1].toLowerCase();
+const starsDiffer = (card, scan) => Boolean(stars(card.parallel) && stars(scan.parallel))
+  && !scan.needs_check?.includes("parallel") && stars(card.parallel) !== stars(scan.parallel);
 // "Base" says nothing about which card it is, so it is treated as an unknown name.
 const plainName = (s) => !words(s).size || same(s, "Base");
 const SPECIAL = ["Insert", "Relic", "Autograph"];
@@ -40,7 +69,8 @@ const numbersDiffer = (a, b) => Boolean(a.card_number && b.card_number && !same(
 export function findMatches(scan, cards, limit = 5, photo = "front_path") {
   if (!scan.player) return [];
   return cards
-    .filter((c) => same(c.player, scan.player))
+    .filter((c) => samePlayer(c.player, scan.player))
+    .filter((c) => !starsDiffer(c, scan))
     .filter((c) => !c.category || !scan.category || same(c.category, scan.category))
     .filter((c) => !c.version || !scan.version || same(c.version, scan.version))
     // A year that still needs checking, on either side, does not rule a card out.
@@ -91,7 +121,7 @@ export function planGroup(items, cards, photo = "front_path") {
     const open = matches.filter((c) => !c[photo] || c.id === item.choice);
     const likely = open.filter((c) => c.id === item.choice || !taken.has(c.id));
     // Every other listed card of this player without a photo can still be picked by hand.
-    const others = cards.filter((c) => same(c.player, item.draft.player)
+    const others = cards.filter((c) => samePlayer(c.player, item.draft.player)
       && !likely.includes(c)
       && (c.id === item.choice || (!c[photo] && !taken.has(c.id))));
     const options = [...likely, ...others];
@@ -100,7 +130,7 @@ export function planGroup(items, cards, photo = "front_path") {
     if (likely.length > 0) {
       const [best] = likely;
       taken.add(best.id);
-      const exact = same(best.parallel, item.draft.parallel) && same(best.card_name, item.draft.card_name)
+      const exact = same(best.player, item.draft.player) && same(best.parallel, item.draft.parallel) && same(best.card_name, item.draft.card_name)
         && overlap(best.set_name, item.draft.set_name) >= 0.5 && !numbersDiffer(best, item.draft)
         && (best.category !== GPK || sameWords(best.set_name, item.draft.set_name));
       return { choice: best.id, options, suggested, note: exact ? "" : "Please check. Some details are missing or a little different." };
@@ -109,6 +139,9 @@ export function planGroup(items, cards, photo = "front_path") {
       return { choice: "skip", options, suggested, note: "Your matching cards already have photos. If this is an extra copy, choose the new card option." };
     }
     if (!item.draft.player) return { choice: "skip", options, suggested, note: "The player could not be read. Edit the details to save this card." };
+    if (photo === "back_path" && others.some((c) => starsDiffer(c, item.draft))) {
+      return { choice: "skip", options, suggested, note: `This back shows ${item.draft.parallel.toLowerCase()}, but your listed card is the other version. Check the stars, then choose where it goes.` };
+    }
     if (photo === "back_path") {
       return { choice: "skip", options, suggested, note: "No match was found for this back. Choose the card it belongs to." };
     }
